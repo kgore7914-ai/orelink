@@ -1,0 +1,154 @@
+/* =====================================================================
+   OreLink — managed deal room (components/deal/*). Prototype colours.
+   ===================================================================== */
+.dr-head { display: flex; align-items: center; gap: 10px }
+.dr-shield { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ac); color: var(--ac); display: flex; align-items: center; justify-content: center; flex: none }
+.dr-head .t { flex: 1; min-width: 0 }
+.dr-head .t b { font-size: 16px }
+.dr-head .t .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.dr-priv { font-size: 12px; color: var(--mu); text-align: center; margin: 8px auto 2px; max-width: 340px; line-height: 1.45 }
+
+/* journey across the top */
+.dr-track { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); position: relative; margin: 6px 0 2px }
+.dr-track::before { content: ""; position: absolute; left: 7%; right: 7%; top: 11px; height: 2px; background: var(--bd) }
+.dr-track .bar { position: absolute; left: 7%; top: 11px; height: 2px; background: var(--ok); max-width: 86% }
+.dr-track span { display: flex; flex-direction: column; align-items: center; gap: 5px; position: relative; font-size: 10.5px; color: var(--mu); text-align: center }
+.dr-track i { width: 24px; height: 24px; border-radius: 50%; background: var(--card); border: 2px solid #2a3542; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 12px; font-weight: 800 }
+.dr-track .done i { background: var(--ok); border-color: var(--ok); color: #08120c }
+.dr-track .done { color: var(--ok) }
+.dr-track .now i { background: var(--bg); border-color: var(--ac) }
+.dr-track .now i::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ac) }
+.dr-track .now { color: var(--ac); font-weight: 700 }
+
+.dr-eye { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: var(--ac) }
+.dr-eye.mu { color: var(--mu) }
+.dr-card { background: var(--card); border: 1px solid var(--bd); border-radius: 16px; padding: 14px; margin: 12px 0 }
+.dr-card.gold { border: 1.5px solid var(--ac) }
+.dr-card.now { border: 1.5px solid var(--ac); background: radial-gradient(90% 120% at 100% 0%, rgba(240,169,43,.16), transparent 60%), var(--card) }
+.dr-card.ok { border: 1.5px solid var(--ok) }
+.dr-card h3 { margin: 4px 0 4px; font-size: 19px }
+
+/* + / - steppers */
+.stp { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px }
+.stp > span { font-size: 14px; color: #c3ccd8 }
+.stp div { display: flex; align-items: center; gap: 8px }
+.stp button { width: 44px; height: 44px; border-radius: 12px; border: 1px solid #2a3542; background: var(--bg); color: var(--tx); font-size: 22px; line-height: 1; font-family: inherit }
+.stp button:disabled { opacity: .35 }
+.stp b { min-width: 92px; text-align: center; font-size: 18px }
+.dr-total { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--bd); font-size: 14px }
+.dr-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px }
+.dr-2 .btn { margin-top: 0 }
+.btn.okb { background: transparent; color: var(--ok); border: 1px solid var(--ok) }
+
+/* option buttons and segmented choices */
+.opt2 { width: 100%; text-align: left; background: var(--card); border: 1.5px solid #2a3542; border-radius: 12px; padding: 11px 12px; color: var(--tx); font: inherit; margin: 6px 0; display: flex; gap: 10px; align-items: flex-start }
+.opt2.on { border-color: var(--ac) }
+.opt2 .rd { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #2a3542; box-sizing: border-box; flex: none; display: flex; align-items: center; justify-content: center; margin-top: 1px }
+.opt2.on .rd { border-color: var(--ac) }
+.opt2.on .rd::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ac) }
+.opt2 .x { flex: 1; min-width: 0 }
+.opt2 .x small { display: block; color: var(--mu); font-size: 13px; margin-top: 2px }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; background: var(--card); border: 1px solid var(--bd); border-radius: 12px; padding: 4px }
+.seg button { border: 0; border-radius: 9px; padding: 10px 4px; font: inherit; font-size: 14px; font-weight: 600; background: transparent; color: #c3ccd8 }
+.seg button.on { background: var(--ac); color: #1b1405 }
+
+/* timeline lines */
+.dr-feed { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 }
+.dr-sys { align-self: center; text-align: center; font-size: 12.5px; color: #c3ccd8; background: var(--card); border: 1px solid var(--bd); padding: 6px 12px; border-radius: 16px; max-width: 92% }
+.dr-sys.of { color: var(--ac); border-color: rgba(240,169,43,.35) }
+.dr-sys small { color: var(--mu); margin-left: 6px }
+.dr-q { max-width: 88%; background: var(--card); border: 1px solid var(--bd); border-radius: 14px; padding: 10px 12px }
+.dr-q.mine { align-self: flex-end; background: rgba(240,169,43,.1); border-color: rgba(240,169,43,.35) }
+.dr-q.ol { border-color: var(--ac) }
+.dr-q .h { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--mu) }
+.dr-q.mine .h, .dr-q.ol .h { color: var(--ac) }
+.dr-q .qt { font-size: 14.5px; margin-top: 2px }
+.dr-q .ans { margin-top: 8px; font-size: 13.5px; font-weight: 700; color: var(--ok) }
+.dr-q .wait { margin-top: 6px; font-size: 12.5px; color: var(--mu) }
+.dr-q .opts { display: flex; flex-direction: column; gap: 6px; margin-top: 10px }
+.dr-q .opts.two { display: grid; grid-template-columns: 1fr 1fr }
+.dr-q .opts button { text-align: left; border: 1.5px solid #2a3542; background: transparent; color: var(--tx); border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 14px; font-weight: 600 }
+.dr-q .opts.two button { text-align: center }
+.dr-q .opts button:hover { border-color: var(--ac) }
+.dr-q .inl { display: flex; gap: 6px; margin-top: 10px; align-items: center; flex-wrap: wrap }
+.dr-q .inl input { flex: 1; min-width: 90px; margin: 0 }
+.dr-old { align-self: flex-start; max-width: 80%; opacity: .7 }
+
+/* ask bar */
+.dr-ask { background: var(--card); border: 1px solid var(--bd); border-radius: 16px; padding: 12px; margin: 10px 0 }
+.dr-ask .chips2 { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px }
+.dr-ask .chips2 button { border: 1px solid #2a3542; background: var(--bg); color: var(--tx); border-radius: 18px; padding: 8px 12px; font: inherit; font-size: 13.5px; text-align: left }
+.dr-ask .chips2 button.more { border-color: var(--ac); color: var(--ac); background: transparent; font-weight: 600 }
+
+/* OreLink steps timeline */
+.dr-tl { position: relative; padding-left: 34px; margin-top: 14px }
+.dr-tl > div { position: relative; padding-bottom: 14px }
+.dr-tl > div::before { content: ""; position: absolute; left: -23px; top: 26px; bottom: -2px; width: 2px; background: var(--bd) }
+.dr-tl > div:last-child::before { display: none }
+.dr-tl > div.done::before { background: var(--ok) }
+.dr-tl i { position: absolute; left: -34px; top: 0; width: 24px; height: 24px; border-radius: 50%; box-sizing: border-box; border: 2px solid #2a3542; background: var(--card); display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 12px; font-weight: 800 }
+.dr-tl .done i { background: var(--ok); border-color: var(--ok); color: #08120c }
+.dr-tl .now i { background: var(--bg); border-color: var(--ac) }
+.dr-tl .now i::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ac) }
+.dr-tl b { font-size: 15px }
+.dr-tl .now b { color: var(--ac) }
+.dr-tl .todo b { color: var(--mu) }
+.dr-tl .sub { margin-top: 1px }
+
+/* agreement and signature */
+.dr-terms div { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 4px 0 }
+.dr-terms div span:first-child { color: var(--mu) }
+.dr-terms .tot { font-weight: 700; font-size: 15px; border-top: 1px solid var(--bd); margin-top: 6px; padding-top: 10px }
+.dr-terms .tot span:last-child { color: var(--ac) }
+.dr-agr ol { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; color: #c3ccd8 }
+.dr-agr li { margin-bottom: 6px }
+.dr-agr li b { color: var(--tx) }
+.dr-chk { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.45; color: #c3ccd8; margin: 14px 0 0 }
+.dr-chk input { width: 20px; height: 20px; accent-color: var(--ac); margin: 1px 0 0; flex: none; padding: 0 }
+.sigpad { position: relative; height: 130px; border: 1.5px dashed #2a3542; border-radius: 14px; background: var(--card); touch-action: none; overflow: hidden }
+.sigpad.has { border-color: var(--ac); border-style: solid }
+.sigpad canvas { width: 100%; height: 100%; display: block; cursor: crosshair }
+.sigpad .ph2 { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--mu); font-size: 14px; pointer-events: none }
+.sigpad .clr { position: absolute; right: 8px; top: 8px; background: var(--bg); border: 1px solid var(--bd); color: var(--mu); border-radius: 8px; padding: 4px 10px; font: inherit; font-size: 12.5px }
+.dr-who { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px }
+.dr-who div { background: var(--bg); border: 1px solid var(--bd); border-radius: 12px; padding: 10px; font-size: 13px }
+.dr-who div.y { border-color: var(--ok) }
+.dr-who b { display: block; margin-top: 2px }
+.dr-who .y b { color: var(--ok) }
+
+/* lab result */
+.dr-res { text-align: center }
+.dr-res .v { font-size: 46px; font-weight: 800; color: var(--ac); line-height: 1.05; margin-top: 4px }
+.vbadge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--ok); border: 1px solid var(--ok); padding: 4px 10px; border-radius: 20px }
+.dr-kv div { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--bd); font-size: 14px }
+.dr-kv div:last-child { border-bottom: 0 }
+.dr-kv div span:first-child { color: var(--mu) }
+
+/* rating */
+.stars { display: flex; justify-content: center; gap: 4px; margin-top: 8px }
+.stars button { width: 48px; height: 48px; border: 0; background: none; color: #2a3542; padding: 0 }
+.stars button.on { color: var(--ac) }
+.tagb { display: flex; flex-wrap: wrap; gap: 8px }
+.tagb button { border: 1.5px solid #2a3542; background: transparent; color: var(--tx); border-radius: 18px; padding: 8px 12px; font: inherit; font-size: 13.5px }
+.tagb button.on { border-color: var(--ac); color: var(--ac); background: rgba(240,169,43,.12) }
+
+/* notifications */
+.nt { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; background: var(--card); border: 1px solid var(--bd); border-radius: 14px; padding: 12px 14px; margin: 8px 0; color: var(--tx); font: inherit }
+.nt.un { border-color: var(--ac) }
+.nt .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ac); flex: none; margin-top: 6px }
+.nt.rd .dot { background: transparent }
+.nt b { display: block; font-size: 15px }
+.nt span { font-size: 13.5px; color: var(--mu) }
+
+/* admin deal desk */
+.ad-deal { border-left: 0 }
+.ad-steps { display: flex; flex-direction: column; gap: 6px; margin-top: 10px }
+.ad-steps .row { background: var(--bg); border: 1px solid var(--bd); border-radius: 10px; padding: 8px 10px; flex-wrap: wrap }
+.ad-steps .row.done { border-color: var(--ok) }
+.ad-steps .row.now { border-color: var(--ac) }
+.ad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.ad-grid label { margin-top: 4px }
+
+@media (min-width: 1024px) {
+  .dr-q { max-width: 70% }
+}

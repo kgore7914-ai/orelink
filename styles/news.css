@@ -1,0 +1,149 @@
+/* =====================================================================
+   OreLink — News and Events (components/screens/Stories.jsx).
+   From the approved designs "OreLink – News" and "OreLink – Events":
+   one story card after another (photo fills the card, gold label,
+   headline, summary, button). Opening one: its card, the full text,
+   and other stories on the right (laptop) or at the bottom (phone).
+   ===================================================================== */
+.stw { padding-bottom: 20px }
+.st-h { margin: 12px 0 16px; font-size: 28px; font-weight: 800; color: var(--ac); letter-spacing: -.2px }
+.st-list { display: flex; flex-direction: column; gap: 18px }
+
+/* the story card */
+.sc { position: relative; display: block; width: 100%; height: 380px; border-radius: 16px; overflow: hidden; border: 1px solid var(--bd); background: var(--card); color: #f2f4f7; text-align: left; padding: 0; margin: 0; font: inherit }
+button.sc { cursor: pointer }
+.sc-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block }
+.sc-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,10,14,.1) 0%, rgba(7,10,14,.55) 42%, rgba(7,10,14,.96) 100%) }
+.sc-pill { position: absolute; left: 14px; top: 14px; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #1b1405; background: var(--ac); padding: 4px 9px; border-radius: 6px; max-width: calc(100% - 28px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.sc-txt { position: absolute; left: 16px; right: 16px; bottom: 16px; display: block }
+.sc-kick { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: var(--ac) }
+.sc h2 { margin: 6px 0 0; font-size: 23px; line-height: 1.18; font-weight: 800; color: #f2f4f7 }
+.sc h1 { margin: 6px 0 0; font-size: 25px; line-height: 1.18; font-weight: 800; color: #f2f4f7 }
+.sc p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.45; color: #c3ccd8; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden }
+.sc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; flex-wrap: wrap }
+.sc-btn { display: inline-flex; align-items: center; gap: 6px; background: #f2f4f7; color: #090d12; border: 0; font: inherit; font-weight: 700; font-size: 14px; padding: 11px 14px; border-radius: 10px; cursor: pointer; min-height: 44px }
+.sc-btn:hover { background: #fff }
+.sc-meta { display: block; font-size: 12px; color: #a9b2bf }
+.sc-big .sc-meta { margin-top: 10px; font-size: 12.5px }
+.sc-big p { -webkit-line-clamp: unset }
+
+/* smaller cards under "Other news" / "Other events" */
+.sc-mini { height: 170px; border-radius: 14px }
+.sc-mini .sc-pill { left: 12px; top: 12px; font-size: 10px; padding: 3px 7px; border-radius: 5px }
+.sc-mini .sc-txt { left: 12px; right: 12px; bottom: 12px }
+.sc-mini b { display: block; font-size: 17px; font-weight: 800; line-height: 1.25 }
+.sc-mini .sc-meta { margin-top: 4px }
+.sc-shade.v { background: linear-gradient(180deg, rgba(7,10,14,.05) 20%, rgba(7,10,14,.92) 100%) }
+.sc-big .sc-shade.v { background: linear-gradient(180deg, rgba(7,10,14,.1) 0%, rgba(7,10,14,.55) 45%, rgba(7,10,14,.96) 100%) }
+
+/* reading one story or event */
+.sd .lnk { margin-bottom: 8px }
+.sd-cols { display: flex; flex-direction: column; gap: 6px }
+.sd-main { min-width: 0 }
+.sd-vid { width: 100%; border-radius: 12px; margin-top: 16px; background: #000 }
+.sd-body { font-family: Georgia, 'Times New Roman', serif; font-size: 17px; line-height: 1.7; color: #dfe4ea; margin-top: 18px; max-width: 760px }
+.sd-body p { margin: 0 0 16px; white-space: pre-line }
+.sd-body b { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif }
+.sd-src { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--ac); color: var(--ac); text-decoration: none; font-weight: 700; padding: 11px 16px; border-radius: 12px; font-size: 15px; margin: 4px 0 12px }
+.sd-side { margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--bd) }
+.sd-h { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--ac); margin-bottom: 12px }
+.sd-list { display: flex; flex-direction: column; gap: 14px }
+
+/* laptops and desktops */
+@media (min-width: 1024px) {
+  .st-h { font-size: 32px; margin: 4px 0 22px }
+  .stw:not(.sd) { max-width: 1040px }
+  .st-list { gap: 28px }
+  .st-list .sc { height: 440px; border-radius: 18px }
+  .st-list .sc-shade { background: linear-gradient(90deg, rgba(7,10,14,.94) 0%, rgba(7,10,14,.72) 45%, rgba(7,10,14,.08) 85%) }
+  .st-list .sc-pill, .sc-big .sc-pill { left: 30px; top: 26px; font-size: 11.5px; padding: 4px 10px }
+  .st-list .sc-txt { left: 30px; right: auto; bottom: 30px; max-width: 540px }
+  .st-list .sc-kick, .sc-big .sc-kick { font-size: 12.5px }
+  .st-list .sc h2 { font-size: 38px; line-height: 1.12; letter-spacing: -.3px; margin-top: 8px }
+  .st-list .sc p { font-size: 16px; line-height: 1.5; margin-top: 12px }
+  .st-list .sc-row { justify-content: flex-start; gap: 14px; margin-top: 18px }
+  .st-list .sc-btn { font-size: 14.5px; padding: 11px 18px }
+  .st-list .sc-meta { font-size: 13px }
+
+  .sd-cols { flex-direction: row; align-items: flex-start; gap: 32px; margin-top: 8px }
+  .sd-main { flex: 999 1 520px }
+  .sc-big { height: 480px; border-radius: 18px }
+  .sc-big .sc-txt { left: 28px; right: 28px; bottom: 26px }
+  .sc-big h1 { font-size: 40px; line-height: 1.12; letter-spacing: -.3px; max-width: 680px; margin-top: 8px }
+  .sc-big p { font-size: 17px; line-height: 1.5; max-width: 640px; margin-top: 12px }
+  .sc-big .sc-meta { font-size: 13.5px; margin-top: 12px }
+  .sd-body { font-size: 19px; line-height: 1.75; margin-top: 28px }
+  .sd-body p { margin-bottom: 20px }
+  .sd-side { flex: 1 1 280px; max-width: 320px; min-width: 260px; margin-top: 0; padding-top: 0; border-top: 0 }
+  .sd-h { font-size: 13px }
+  .sd-side .sc-mini { height: 150px }
+  .sd-side .sc-mini b { font-size: 15px }
+}
+
+/* =====================================================================
+   News list: Local / International (components/news/NewsHub.jsx),
+   approved design "OreLink – News: International and Local".
+   ===================================================================== */
+.nw-seg { display: flex; background: var(--card); border: 1px solid var(--bd); border-radius: 999px; padding: 3px; margin: 0 0 12px; max-width: 440px }
+.nw-seg button { flex: 1; border: 0; background: none; color: var(--mu); font: inherit; font-size: 14.5px; font-weight: 700; padding: 8px 0; border-radius: 999px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px }
+.nw-seg button.on { background: #f0a92b; color: #1b1405 }
+.nw-seg em { font-style: normal; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: rgba(127, 127, 127, .18) }
+.nw-seg button.on em { background: rgba(0, 0, 0, .14) }
+.nw-src { display: flex; gap: 6px; overflow-x: auto; margin: 0 0 14px; padding-bottom: 2px; scrollbar-width: none }
+.nw-src::-webkit-scrollbar { display: none }
+.nw-src button { flex: none; white-space: nowrap; border: 1px solid var(--bd); background: var(--card); color: var(--tx); font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; cursor: pointer }
+.nw-src button.on { border-color: var(--ac); color: var(--ac) }
+
+.nw a, .nw .nw-top, .nw .nw-it, .nw .nw-cd { color: var(--tx); text-decoration: none; font: inherit; text-align: left }
+.nw button.nw-top, .nw button.nw-it, .nw button.nw-cd { width: 100%; cursor: pointer; padding: 0 }
+.nw-pic { position: relative; display: block; flex: none; overflow: hidden; border-radius: 10px; background: #0d1319 }
+.nw-pic img { width: 100%; height: 100%; object-fit: cover; display: block }
+.nw-pic.wide { aspect-ratio: 16 / 9; border-radius: 0 }
+.nw-own { position: absolute; top: 8px; left: 8px; font-style: normal; background: #f0a92b; color: #1b1405; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px }
+.nw-tx { display: block; min-width: 0 }
+.nw-m { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--mu); white-space: nowrap; overflow: hidden }
+.nw-m b { color: var(--tx); font-weight: 700; overflow: hidden; text-overflow: ellipsis }
+.nw-b { width: 16px; height: 16px; border-radius: 4px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 9px; font-weight: 800 }
+.nw-h { display: block; font-weight: 700; line-height: 1.3 }
+.nw-s { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; color: var(--mu); line-height: 1.4; margin-top: 4px }
+.nw-rd { display: block; margin-top: 7px; font-size: 12.5px; font-weight: 700; color: var(--ac) }
+
+.nw-top { display: block; background: var(--card); border: 1px solid var(--bd); border-radius: 14px; overflow: hidden }
+.nw-top .nw-tx { padding: 10px 12px 12px }
+.nw-top .nw-h { font-size: 17px; margin-top: 5px }
+.nw-it { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid var(--bd); background: none; border-left: 0; border-right: 0; border-bottom: 0 }
+.nw-it .nw-pic { width: 96px; height: 72px }
+.nw-it .nw-h { font-size: 14px; margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden }
+.nw-list { margin-top: 10px }
+.nw-cd { display: block; background: var(--card); border: 1px solid var(--bd); border-radius: 14px; overflow: hidden }
+.nw-cd .nw-tx { padding: 10px 12px 12px }
+.nw-cd .nw-h { font-size: 15px; margin-top: 5px }
+.nw-cards { display: none }
+.nw-fine { font-size: 11.5px; color: var(--mu); margin: 18px 0 0 }
+.nw .nw-top:hover .nw-h, .nw .nw-it:hover .nw-h, .nw .nw-cd:hover .nw-h { text-decoration: underline; text-decoration-color: var(--ac) }
+
+@media (min-width: 1024px) {
+  .nw-lead { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start }
+  .nw-list { margin-top: 0 }
+  .nw-list .nw-it:first-child { border-top: 0; padding-top: 0 }
+  .nw-top .nw-h { font-size: 22px }
+  .nw-top .nw-s { font-size: 14.5px; -webkit-line-clamp: 3 }
+  .nw-it .nw-pic { width: 120px; height: 80px }
+  .nw-it .nw-h { font-size: 15px }
+  .nw-more.nw-ph { display: none }
+  .nw-cards.lt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px }
+}
+.nw-post { margin-top: 24px }
+
+/* No picture from the publisher: a plain tile that says so (never a stand-in photo) */
+.nw-pic.none { background: linear-gradient(135deg, #121a22, #0c1117); border: 1px solid var(--bd) }
+.nw-nopic { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #7c8794; text-align: center; padding: 6px }
+.nw-nopic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .8 }
+.nw-nopic em { font-style: normal; font-size: 12px; line-height: 1.3 }
+.nw-it .nw-nopic svg { width: 20px; height: 20px }
+.nw-it .nw-nopic em { font-size: 10.5px }
+:root[data-theme="light"] .nw-pic.none { background: linear-gradient(135deg, #eef1f4, #e4e8ed) }
+:root[data-theme="light"] .nw-nopic { color: #6b7480 }
+.nw-it .nw-nopic .src { display: none }
+.nc.nopic { background: linear-gradient(135deg, #141c25, #0b1118) }
+.nw-it .nw-pic.none:has(.nw-own) .nw-nopic { padding-top: 22px }

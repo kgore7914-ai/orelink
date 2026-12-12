@@ -1,0 +1,85 @@
+/* Free face check and document reader (design "OreLink – Verification") */
+.lsf { position: fixed; inset: 0; z-index: 95; background: rgba(0, 0, 0, .7); display: flex; justify-content: center; overflow-y: auto }
+.lsf-in { width: 100%; max-width: 480px; background: var(--bg); padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 20px; box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; gap: 10px }
+.lsf-top { display: flex; align-items: center; justify-content: space-between; font-size: 19px }
+.lsf-x { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--bd); background: var(--card); color: var(--tx); font-size: 24px; line-height: 1; cursor: pointer }
+.lsf .sub { margin: 0 }
+.lsf-cam { position: relative; aspect-ratio: 1 / 1; max-height: 52vh; border-radius: 16px; overflow: hidden; background: #0d1218 }
+.lsf-cam video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block }
+.lsf-cam svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.lsf-say { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); white-space: nowrap; background: rgba(9, 13, 18, .85); border: 1px solid var(--ac); border-radius: 20px; padding: 7px 14px; font-weight: 800; font-size: 15px }
+.lsf-list { background: var(--card); border: 1px solid var(--bd); border-radius: 14px; padding: 2px 14px }
+.lsf-it { display: flex; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--bd) }
+.lsf-it:first-child { border-top: 0 }
+.lsf-it i { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--mu); display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 12px; font-weight: 800; flex: none }
+.lsf-it.ok i { border-color: var(--ok); color: var(--ok) }
+.lsf-it.now i { border-color: var(--ac) }
+.lsf-it b { display: block; font-size: 14px }
+.lsf-it small { color: var(--mu); font-size: 12px }
+
+.ck { background: var(--card); border: 1px solid var(--bd); border-radius: 12px; padding: 4px 12px; margin-top: 8px }
+.ck-h { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: var(--mu); margin: 6px 0 2px }
+.ck-r { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--bd) }
+.ck-h + .ck-r, .ck-m + .ck-r, .ck > .ck-r:first-child { border-top: 0 }
+.ck-r i { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--mu); color: var(--mu); display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 11.5px; font-weight: 800; flex: none; margin-top: 1px }
+.ck-r.ck-ok i { border-color: var(--ok); color: var(--ok) }
+.ck-r.ck-warn i { border-color: var(--ac); color: var(--ac) }
+.ck-r.ck-bad i { border-color: #ff6b6b; color: #ff6b6b }
+.ck-r b { display: block; font-size: 13.5px }
+.ck-r small { color: var(--mu); font-size: 12px; display: block }
+.ck-m { padding: 8px 0 6px }
+.ck-mh { display: flex; justify-content: space-between; align-items: baseline }
+.ck-lv { font-size: 18px }
+.ck-lv.strong { color: var(--ok) } .ck-lv.possible { color: var(--ac) } .ck-lv.weak { color: #ff6b6b }
+.ck-bar { height: 8px; border-radius: 4px; background: var(--bd); margin: 7px 0 4px; overflow: hidden }
+.ck-bar span { display: block; height: 100%; background: var(--ok) }
+.ck-bar span.possible { background: var(--ac) } .ck-bar span.weak { background: #ff6b6b }
+.ck-m small, .ck-by { color: var(--mu); font-size: 12px; display: block }
+.ck-by { padding: 4px 0 8px }
+.ck-busy { font-size: 13px; color: var(--mu); margin-top: 8px }
+.kd .kup.alt { background: none; border: 0; color: var(--ac); padding: 6px 0; font-size: 13px }
+button.kup { background: none; font: inherit; font-weight: 700; font-size: 13px; margin-right: 8px }
+.kd .kup.alt { display: block; margin-top: 2px }
+
+/* Delete account (design "OreLink – Account") */
+.dacc { border-color: #3a1f22 }
+.dacc .big { color: #ff8a8a }
+.dacc-b { background: transparent !important; border: 1.5px solid #ff6b6b !important; color: #ff8a8a !important }
+.dacc-pg { position: fixed; inset: 0; z-index: 90; background: var(--bg); overflow-y: auto; display: flex; justify-content: center }
+.dacc-in { width: 100%; max-width: 560px; padding: calc(14px + env(safe-area-inset-top, 0px)) 14px 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px }
+.dacc-in h2 { margin: 4px 0 0; font-size: 21px }
+.dacc-back { align-self: flex-start; background: none; border: 0; color: var(--ac); font: inherit; font-weight: 700; font-size: 14px; padding: 6px 0; cursor: pointer }
+.dacc-l { padding: 10px 14px !important; margin: 0 !important }
+.dacc-h { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--mu); margin-bottom: 4px }
+.dacc-i { display: flex; gap: 9px; padding: 5px 0; font-size: 13.5px; line-height: 1.4 }
+.dacc-i i { font-style: normal; font-weight: 800; width: 14px; flex: none; color: var(--mu) }
+.dacc-i.x i { color: #ff6b6b }
+.dacc-in label { font-size: 13px; color: var(--mu); margin: 4px 0 -4px }
+.dacc-go { background: #c0392b !important; color: #fff !important }
+.dacc-go:disabled { background: #5a2a2e !important; color: #e8b4b4 !important; opacity: 1 }
+.dacc-blk { border-color: #5a4318 }
+.dacc-deal { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--bd); padding-top: 8px; margin-top: 8px }
+.dacc-deal small { display: block; color: var(--mu); font-size: 12px }
+.dacc-deal button, .lnk { background: none; border: 0; color: var(--ac); font: inherit; font-weight: 700; cursor: pointer; padding: 0 }
+.rst-t { position: fixed; left: 50%; top: 70px; transform: translateX(-50%); z-index: 99; background: var(--card); border: 1px solid var(--ok); color: var(--tx); border-radius: 12px; padding: 10px 14px; font-size: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); display: flex; gap: 10px; align-items: center; max-width: calc(100% - 24px) }
+.rst-t button { background: none; border: 0; color: var(--mu); font-size: 18px; cursor: pointer }
+
+/* OreLink verified seal and the verified profile (design "OreLink – Account") */
+.seal { flex: none; display: inline-block; vertical-align: middle }
+.tag.sealtag { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 3px; border-color: rgba(47, 211, 122, .55); background: rgba(47, 211, 122, .1); color: var(--ok); font-weight: 700; white-space: nowrap }
+.mv .seal { margin-right: 3px }
+.vp-top { display: flex; gap: 14px; align-items: center; margin-bottom: 8px }
+.vp-av { width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--ac); color: var(--ac); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 21px; position: relative; flex: none; box-sizing: border-box }
+.vp-sl { position: absolute; right: -6px; bottom: -4px; line-height: 0 }
+.vp-tx { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px }
+.vp-nm { display: flex; align-items: center; gap: 6px; font-size: 19px }
+.vp-r { display: flex; justify-content: space-between; gap: 10px; padding: 11px 0; border-top: 1px solid var(--bd); font-size: 14px }
+.vp-r > span:first-child { color: var(--mu) }
+.vp-r > span:last-child { text-align: right; overflow-wrap: anywhere }
+.vp-ed { margin-top: 12px }
+.vp-h { font-size: 12px; margin-top: 4px }
+.vp-ok { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; font-size: 13.5px }
+.vp-ok span::first-letter { color: var(--ok) }
+@media (min-width: 1024px) { .vp-av { width: 76px; height: 76px; font-size: 25px } .vp-nm { font-size: 22px } }
+.mv { display: inline-flex; align-items: center; background: rgba(9, 13, 18, .82) !important; color: #2fd37a !important; border: 1px solid rgba(47, 211, 122, .55); font-weight: 700 }
+.mv svg.seal { width: 14px !important; height: 14px !important; position: static !important }

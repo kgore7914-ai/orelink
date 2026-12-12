@@ -1,5 +1,6 @@
-import { News } from '../../components/screens/Info.jsx'
+import { Suspense } from 'react'
+import Stories from '../../components/screens/Stories.jsx'
 
 export default function Page() {
-  return <News />
+  return <Suspense fallback={null}><Stories kind="news" /></Suspense>
 }

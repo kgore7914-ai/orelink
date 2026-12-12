@@ -1,5 +1,5 @@
-import { ComingSoon } from '../../components/screens/Info.jsx'
+import Admin from '../../components/screens/Admin.jsx'
 
 export default function Page() {
-  return <ComingSoon title="Admin review" />
+  return <Admin />
 }

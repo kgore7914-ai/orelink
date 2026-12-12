@@ -33,6 +33,11 @@ export function AuthProvider({ children }) {
       contacts: c.data || null,
       forUid: uid,
     }
+    // Signing in within 30 days of deleting the account restores it.
+    if (next.profile && next.profile.closed_at) {
+      const r = await supabase.rpc('restore_my_account')
+      if (!r.error && r.data) { next.profile = { ...next.profile, closed_at: null }; next.restored = true }
+    }
     setData(next)
     applyTheme((next.profile && next.profile.theme) || lsTheme() || 'dark')
     setLoaded(true)

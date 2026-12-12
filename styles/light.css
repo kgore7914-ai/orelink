@@ -1,0 +1,145 @@
+/* =====================================================================
+   OreLink — light theme (designs "OreLink – Light theme" D2 and
+   "OreLink – Light theme menu"). Light content, the dark-brown-to-gold
+   gradient on the main buttons, and a menu style each member picks:
+   'Dark logo' (logo strip and phone top bar dark) or 'All light'.
+   Dark stays the default; nothing here applies in dark mode.
+   ===================================================================== */
+:root[data-theme="light"] {
+  --bg: #f4f6f8; --card: #ffffff; --tx: #141a21; --mu: #5d6773;
+  --ac: #9a6105;            /* gold for text, links and thin lines on white */
+  --ac2: #ffffff;           /* text on the gradient */
+  --ok: #15803d; --wa: #9a6105; --bd: #e3e7ec;
+  --gold: #f0a92b;          /* bright gold for small solid fills */
+  --grad: linear-gradient(100deg, #2b1d12 0%, #6e4813 55%, #c98a1c 100%);
+  color-scheme: light;
+}
+
+/* ---- the dark frame keeps the dark colours ---- */
+
+/* ---- the menu (laptop sidebar and phone ☰ menu) is light; members pick
+   whether the logo area stays dark ('logo', the default) or not ('light') ---- */
+:root[data-theme="light"] :is(.sb, .dr.sbm) { background: #ffffff; border-right-color: #e3e7ec }
+:root[data-theme="light"] .sb-it { color: #4a5561 }
+:root[data-theme="light"] .sb-it:hover { background: #fff6e3; color: #141a21 }
+:root[data-theme="light"] .sb-me { background: #f4f6f8 }
+:root[data-theme="light"][data-menu="light"] .sb-wm-d { display: none }
+:root[data-theme="light"][data-menu="light"] .sb-wm-l { display: block }
+/* 'All light': a soft grey menu so it stands apart from the white header and cards */
+:root[data-theme="light"][data-menu="light"] :is(.sb, .dr.sbm) { background: #eef1f4; border-right-color: #e3e7ec }
+:root[data-theme="light"][data-menu="light"] .sb-me { background: #ffffff }
+:root[data-theme="light"][data-menu="light"] .sb-it:hover { background: #e4e8ed }
+/* dark logo strip, the same height as the header beside it */
+:root[data-theme="light"]:not([data-menu="light"]) .sb .sb-logo {
+  margin: -18px -14px 18px; height: 77px; padding: 0 24px; background: #10161d; border-bottom: 1px solid #10161d
+}
+:root[data-theme="light"]:not([data-menu="light"]) .dr.sbm .sb-logo {
+  margin: calc(-16px - env(safe-area-inset-top, 0px)) -12px 14px; padding: env(safe-area-inset-top, 0px) 22px 0;
+  height: calc(57px + env(safe-area-inset-top, 0px)); background: #10161d
+}
+:root[data-theme="light"]:not([data-menu="light"]) .sb-logo .sb-wm { margin: 0 }
+/* phone bottom bar: light in both menu styles */
+:root[data-theme="light"] nav { background: #ffffff; border-top-color: #e3e7ec; box-shadow: 0 -1px 8px rgba(16, 24, 40, .04) }
+/* phone top bar: dark with 'Dark logo', light with 'All light' */
+@media (max-width: 1023.98px) {
+  :root[data-theme="light"][data-menu="light"] body.app .top { background: #ffffff; border-bottom-color: #e3e7ec }
+  :root[data-theme="light"][data-menu="light"] body.app .top .dib { background: #ffffff; border: 1px solid #dfe3e8; box-sizing: border-box }
+  :root[data-theme="light"][data-menu="light"] body.app .top .burger { background: #ffffff; border-color: #dfe3e8 }
+  :root[data-theme="light"]:not([data-menu="light"]) body.app .top {
+    --bg: #090d12; --card: #10161d; --tx: #f2f4f7; --mu: #8b95a1; --ac: #f0a92b; --ac2: #1b1405;
+    --ok: #2fd37a; --bd: #1b242e; color-scheme: dark;
+    background: #10161d; color: #f2f4f7
+  }
+  :root[data-theme="light"]:not([data-menu="light"]) body.app .top .dib { background: #1b242e }
+}
+
+/* ---- cards: white with a thin border and a soft shadow ---- */
+:root[data-theme="light"] :is(.card, .dc, .dst, .mt, .an-c, .an-kc) { box-shadow: 0 1px 2px rgba(16, 24, 40, .05) }
+
+/* ---- laptop header: search and alerts as white circles with a border ---- */
+@media (min-width: 1024px) {
+  :root[data-theme="light"] .dib { background: #ffffff; border: 1px solid #dfe3e8; box-sizing: border-box }
+  :root[data-theme="light"] .dib:hover { background: #fff6e3 }
+}
+
+/* ---- main buttons and picked tabs: the brown-to-gold gradient ---- */
+:root[data-theme="light"] :is(.btn:not(.g):not(.o), .gb, .ebtn, .mplus, .pr-add, .pr-abtn, .hmc-b2, .lp-acc,
+  .dr2 button.on, .an-per button.on, .seg button.on, .pr-seg button.on, .pr-chips button.on,
+  .hv-sw button.on, .hmap-tabs button.on, .steps i.on, .thm button.on, .admx-si.on, .admx-g, .adc-cal),
+:root[data-theme="light"] .sb .sb-it.on,
+:root[data-theme="light"] .dr.sbm .sb-it.on,
+:root[data-theme="light"] .tkl {
+  background: var(--grad); color: #ffffff; border-color: transparent
+}
+:root[data-theme="light"] nav .plus, :root[data-theme="light"] nav .plus.on { background: var(--grad); color: #ffffff }
+:root[data-theme="light"] nav .plus svg { stroke: #ffffff }
+:root[data-theme="light"] .hmap-tabs button.on .hmap-dot { background: #f6c25a }
+:root[data-theme="light"] .wz-bar i { background: var(--grad) }
+
+/* small solid fills stay bright gold with dark text */
+:root[data-theme="light"] :is(.av, .pr-av, .pr-tag, .pr-smp, .pr-only, .pr-cnt, .sc-pill, .tki .nw, .lp-num) { background: var(--gold); color: #1b1405 }
+:root[data-theme="light"] :is(.dots button.on, .nt .dot, .dr-track .now i::after, .dr-tl .now i::after, .opt2.on .rd::after, .ck-bar span.possible) { background: var(--gold) }
+
+/* picked sub-chip on the map: dark brown with gold text */
+:root[data-theme="light"] .hmap-subs button.on { background: #2b1d12; border-color: #2b1d12; color: #f6c25a }
+
+/* ---- leftover dark pieces ---- */
+:root[data-theme="light"] .tkw .tape { background: var(--card) }
+:root[data-theme="light"] :is(.mapc, .mi, .olmap, .dsp) { background: #eef1f4 }
+:root[data-theme="light"] .dst .ic2 { background: #fff3dc }
+:root[data-theme="light"] :is(.dqa .b, .drq .b) { background: #eef1f4 }
+:root[data-theme="light"] :is(.vb2, .dsp button) { border-color: #dfe3e8 }
+:root[data-theme="light"] .anb-tip { background: #141a21; border-color: #141a21; color: #ffffff }
+
+/* ---- analytics: chart gold one step deeper so it reads on white ---- */
+:root[data-theme="light"] .an-sp.v { stroke: #c27c0e }
+:root[data-theme="light"] .anb-b.v { fill: #c27c0e }
+:root[data-theme="light"] .an-tr .v { background: #c27c0e }
+:root[data-theme="light"] .an-sp.e { stroke: #3b5bdb }
+:root[data-theme="light"] .anb-b.e { fill: #3b5bdb }
+:root[data-theme="light"] .an-tr .e { background: #3b5bdb }
+:root[data-theme="light"] .an-bad { color: #c62828 }
+
+/* ---- map ---- */
+:root[data-theme="light"] .hmap { background: #e8ecf0 }
+:root[data-theme="light"] .hmap .mapboxgl-ctrl-group button .mapboxgl-ctrl-icon { filter: none }
+:root[data-theme="light"] :is(.hv-sw, .hmap-top, .hmap-subs button) { box-shadow: 0 4px 12px rgba(16, 24, 40, .12) }
+/* pins: white bubbles with dark text; the one you tap turns dark */
+:root[data-theme="light"] .mp-b, :root[data-theme="light"] .mp-tail { background: #ffffff; border-color: #d5dbe2 }
+:root[data-theme="light"] .mp-b { color: #141a21; box-shadow: 0 4px 12px rgba(16, 24, 40, .16) }
+:root[data-theme="light"] .mp.on .mp-b, :root[data-theme="light"] .mp.on .mp-tail { background: #141a21; border-color: #141a21 }
+:root[data-theme="light"] .mp.on .mp-b { color: #ffffff }
+:root[data-theme="light"] .mp-eq, :root[data-theme="light"] .hmap-dot.eq { background: #3fae7a }
+:root[data-theme="light"] .mp-svc, :root[data-theme="light"] .hmap-dot.svc { background: #8f74f0 }
+/* the bottom card */
+:root[data-theme="light"] .hmc { background: #ffffff; border-color: #e3e7ec; box-shadow: 0 8px 24px rgba(16, 24, 40, .16); color: #141a21 }
+:root[data-theme="light"] .hmc-ph { background: linear-gradient(135deg, #fbefd6, #ffffff) !important }
+:root[data-theme="light"] .hmc-ex { background: #e8ecf0; color: #4a5561 }
+:root[data-theme="light"] .hmc-l1 { color: #2b333d }
+:root[data-theme="light"] .hmc-l2 { color: #4a5561 }
+:root[data-theme="light"] .hmc-l2 em.up { color: #15803d }
+:root[data-theme="light"] .hmc-l2 em.dn { color: #c62828 }
+:root[data-theme="light"] :is(.hmc-pl, .hmc-exn) { color: #5d6773 }
+:root[data-theme="light"] .hmc-b1 { border-color: #dfe3e8; color: #141a21 }
+/* the drawn map (used when Mapbox cannot load) */
+:root[data-theme="light"] .hmap-fbi > svg polygon { fill: #e8ecf0; stroke: #cfd6de }
+:root[data-theme="light"] .hmap-fbi > svg circle { fill: #9aa4b0 }
+:root[data-theme="light"] .hmap-fbi > svg text { fill: #5d6773 }
+
+/* ---- profile: the gold "What verified lets you do" card ---- */
+:root[data-theme="light"] .card.vcard { background: var(--grad); border-color: transparent; color: #ffffff; box-shadow: 0 8px 20px rgba(43, 29, 18, .22) }
+:root[data-theme="light"] .card.vcard .vp-ok { color: #f3e6cf }
+:root[data-theme="light"] .card.vcard .vp-ok span::first-letter { color: #f6c25a }
+
+/* ---- secondary buttons: dark text so they don't look disabled ---- */
+:root[data-theme="light"] :is(.btn.g, .btn.o) { color: var(--tx); border-color: #dfe3e8; background: #ffffff }
+
+/* ---- reds one step deeper on white ---- */
+:root[data-theme="light"] :is(.dacc .big, .dacc-i.x i, .warn, .wz .err, .tki .dn, .an-bad, .ck-lv.weak) { color: #c62828 }
+:root[data-theme="light"] .dacc { border-color: #f1c4c4 }
+:root[data-theme="light"] .dacc-b { border-color: #c62828 !important; color: #c62828 !important }
+:root[data-theme="light"] .warn { border-color: #e9a3a3; background: #fdecec }
+
+/* ---- photo cards (home banner, news, prices) stay dark in both themes,
+   so they keep the bright gold and light text ---- */
+:root[data-theme="light"] :is(.hh, .nc, .pc) { --ac: #f0a92b; --ac2: #1b1405; --tx: #f2f4f7; --mu: #c3ccd8; --ok: #2fd37a }

@@ -1,5 +1,6 @@
-import { ComingSoon } from '../../components/screens/Info.jsx'
+import { Suspense } from 'react'
+import Market from '../../components/screens/Market.jsx'
 
 export default function Page() {
-  return <ComingSoon title="Marketplace" />
+  return <Suspense fallback={null}><Market /></Suspense>
 }

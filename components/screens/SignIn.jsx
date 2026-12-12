@@ -5,6 +5,7 @@ import { supabase } from '../../lib/supabaseClient.js'
 import OtpInput from '../OtpInput.jsx'
 import Countdown from '../Countdown.jsx'
 import { USE_EMAIL_CODES } from '../../lib/authMode.js'
+import { Busy } from '../Loader.jsx'
 
 function friendly(err) {
   const m = String((err && err.message) || err || '')
@@ -65,6 +66,7 @@ export default function SignIn() {
       {stage === 'code' ? (
         <div className="wl lk">
           <img className="wl-wm" src="/logo-dark.png" alt="OreLink" />
+          <div className="lk-card">
           <h1>Check your email</h1>
           <p>Enter the 6-digit code sent to<br /><b style={{ color: '#f2f4f7' }}>{mask}</b></p>
           <OtpInput onComplete={check} resetKey={rk} />
@@ -74,10 +76,12 @@ export default function SignIn() {
           </p>
           <div className="wl-sep">or</div>
           <button className="wl-b2" onClick={() => { setStage('id'); setErr('') }}>Back</button>
+          </div>
         </div>
       ) : (
         <div className="wl lk">
           <img className="wl-wm" src="/logo-dark.png" alt="OreLink" />
+          <div className="lk-card">
           <h1>Welcome back</h1>
           <p>Confirm it is you to continue.</p>
           <input className="lkin" type="email" inputMode="email" placeholder="Email address" autoComplete="username"
@@ -87,9 +91,10 @@ export default function SignIn() {
               value={pw} onChange={(e) => setPw(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && login()} />
           )}
           {err && <div className="wl-msg" style={{ margin: '0 0 12px' }}>{err}</div>}
-          <button className="wl-b1" onClick={USE_EMAIL_CODES ? send : login} disabled={busy}>{busy ? (USE_EMAIL_CODES ? 'Sending code...' : 'Signing in...') : 'Log in'}</button>
+          <button className="wl-b1" onClick={USE_EMAIL_CODES ? send : login} disabled={busy}><Busy on={busy} text={USE_EMAIL_CODES ? 'Sending code…' : 'Signing in…'}>Log in</Busy></button>
           <div className="wl-sep">or</div>
           <button className="wl-b2" onClick={() => nav('/welcome')}>Create a profile</button>
+          </div>
         </div>
       )}
     </main>

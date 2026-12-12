@@ -1,0 +1,63 @@
+/* OreLink loading states: logo loader, button spinner, page placeholders. */
+:root { --sk: #18212b; --sk2: #222d39; --ol-silver: #e9ebee; }
+:root[data-theme="light"] { --sk: #e9edf1; --sk2: #f6f8fa; --ol-silver: #2a323c; }
+
+/* Logo mark */
+.ol-mark { display: block; }
+.ol-mark .ol-o { fill: none; stroke: var(--ol-silver); stroke-width: 9; }
+.ol-mark .ol-trail { fill: none; stroke: #f0a92b; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 22 200; animation: ol-trail 1.6s linear infinite; }
+.ol-mark .ol-lbg { fill: var(--ol-silver); opacity: .16; }
+.ol-mark .ol-fill { fill: #f0a92b; animation: ol-rise 1.6s cubic-bezier(.6,0,.3,1) infinite; }
+@keyframes ol-rise { 0% { transform: translateY(54px) } 55%, 80% { transform: translateY(0) } 100% { transform: translateY(-54px) } }
+@keyframes ol-trail { to { stroke-dashoffset: -222 } }
+
+.ol-cap { margin-top: 14px; font-size: 13px; color: var(--mu); letter-spacing: .04em; }
+.ol-dots i { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: #f0a92b; margin-left: 3px; animation: ol-dot 1.2s infinite; vertical-align: middle; }
+.ol-dots i:nth-child(2) { animation-delay: .2s } .ol-dots i:nth-child(3) { animation-delay: .4s }
+@keyframes ol-dot { 0%, 60%, 100% { opacity: .2 } 30% { opacity: 1 } }
+
+.ol-splash { position: fixed; inset: 0; z-index: 90; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ol-splash .ol-wm { position: absolute; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); font-size: 11px; color: var(--mu); letter-spacing: .16em; }
+.ol-sect { min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 0; }
+.ol-slow { margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 13px; color: var(--mu); text-align: center; }
+.ol-slow .btn { width: auto; padding: 8px 16px; }
+
+/* Button spinner */
+.ol-spin { width: 22px; height: 16px; flex: none; vertical-align: middle; }
+.ol-spin .o { fill: none; stroke: currentColor; stroke-width: 3; opacity: .35; }
+.ol-spin .t { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 10 60; animation: ol-spin 1s linear infinite; }
+@keyframes ol-spin { to { stroke-dashoffset: -70 } }
+.ol-busy { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+
+/* Page placeholders */
+.sk-wrap { padding: 4px 0; min-height: 120px; }
+.sk { background: var(--sk); border-radius: 8px; position: relative; overflow: hidden; }
+.sk::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, var(--sk2) 40%, rgba(240,169,43,.10) 50%, var(--sk2) 60%, transparent); animation: sk-sh 1.4s ease-in-out infinite; }
+@keyframes sk-sh { to { transform: translateX(100%) } }
+.sk-l { height: 10px; margin: 7px 0; }
+.sk-card { background: var(--card); border: 1px solid var(--bd); border-radius: 12px; padding: 10px; margin: 0 0 10px; }
+.sk-c { text-align: center; }
+.sk-flex { display: flex; gap: 10px; align-items: center; }
+.sk-av { width: 40px; height: 40px; border-radius: 50%; flex: none; }
+.sk-g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sk-g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.sk-g2 .sk-card, .sk-g3 .sk-card { margin: 0 0 10px; }
+.sk-trow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--bd); }
+.sk-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sk-tile { background: var(--card); border: 1px solid var(--bd); border-radius: 12px; overflow: hidden; }
+.sk-tile .sk-img { border-radius: 0; aspect-ratio: 4 / 3; }
+.sk-tile .sk-tb { padding: 6px 10px 10px; }
+@media (min-width: 700px) { .sk-tiles { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1024px) {
+  .sk-tiles { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .sk-tile .sk-img { aspect-ratio: 16 / 9; }
+  .sk-g3 { grid-template-columns: repeat(6, 1fr); }
+  .sk-g2 { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ol-mark .ol-trail, .ol-mark .ol-fill, .ol-dots i, .ol-spin .t, .sk::after { animation: none; }
+  .ol-mark .ol-fill { transform: translateY(20px); }
+}
+/* Map loading badge uses the small logo */
+.hmap-load { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; }

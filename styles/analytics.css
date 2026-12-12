@@ -1,0 +1,81 @@
+/* Analytics page (design "OreLink – Analytics") */
+.an { display: flex; flex-direction: column; gap: 12px }
+.an-hd { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap }
+.an-hd h2 { margin: 6px 0 2px }
+.an-per { display: flex; gap: 2px; background: var(--card); border: 1px solid var(--bd); border-radius: 10px; padding: 3px }
+.an-per button { border: 0; border-radius: 7px; padding: 0 12px; min-height: 34px; font: inherit; font-size: 13px; font-weight: 700; background: transparent; color: var(--mu); cursor: pointer }
+.an-per button.on { background: var(--ac); color: var(--ac2) }
+.an .note { margin: 0 }
+.an-c { background: var(--card); border: 1px solid var(--bd); border-radius: 14px; padding: 14px 16px; min-width: 0 }
+.an-c > b { font-size: 15px }
+.an-ch { display: flex; justify-content: space-between; align-items: baseline; gap: 8px }
+.an-ch b { font-size: 15px }
+.an-ch small, .an-kc small { color: var(--mu); font-size: 12px }
+.an-k { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+.an-kc { background: var(--card); border: 1px solid var(--bd); border-radius: 14px; padding: 12px 14px; min-width: 0 }
+.an-kc > small:first-child { font-size: 12.5px; display: block }
+.an-kv { display: flex; align-items: baseline; gap: 8px; margin-top: 2px }
+.an-kv b { font-size: 22px }
+.an-kv span { font-size: 12.5px; font-weight: 700 }
+.an-kn { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.an-kc svg { display: block; width: 100%; height: 28px; margin-top: 6px }
+.an-sp { fill: none; stroke-width: 2 }
+.an-sp.v { stroke: #f0a92b } .an-sp.e { stroke: #6f8cff }
+.an-ok { color: var(--ok) } .an-bad { color: #ff6b6b } .an-ac { color: var(--ac) } .an-mu, .an .mu { color: var(--mu) }
+.an-2, .an-3 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px }
+
+.anb { display: flex; gap: 6px; margin-top: 10px }
+.anb-y { display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; color: var(--mu); height: 120px; text-align: right; min-width: 22px; transform: translateY(-6px) }
+.anb-p { position: relative; flex: 1; min-width: 0; cursor: crosshair; touch-action: pan-y }
+.anb-p svg { display: block; width: 100%; height: 120px; overflow: visible }
+.anb-g { stroke: var(--bd); stroke-width: 1 }
+.anb-b.v { fill: #f0a92b } .anb-b.e { fill: #6f8cff }
+.anb-x { display: flex; justify-content: space-between; font-size: 11px; color: var(--mu); margin-top: 4px }
+.anb-tip { position: absolute; top: -8px; background: #05080c; border: 1px solid var(--bd); border-radius: 8px; padding: 4px 8px; font-size: 12px; white-space: nowrap; pointer-events: none; color: #f2f4f7 }
+.anb-tip span { color: var(--mu) }
+
+.an-fn { display: flex; flex-direction: column; gap: 9px; margin-top: 12px }
+.an-fr { display: flex; justify-content: space-between; font-size: 13px }
+.an-tr { display: block; height: 10px; border-radius: 5px; background: var(--bd); margin-top: 4px; overflow: hidden }
+.an-tr span { display: block; height: 100%; border-radius: 5px }
+.an-tr .v { background: #f0a92b } .an-tr .e { background: #6f8cff }
+.an-fn small { color: var(--mu); font-size: 11.5px }
+.an-wh { display: flex; flex-direction: column; gap: 8px; margin-top: 12px }
+.an-wh > div { display: grid; grid-template-columns: 120px minmax(0, 1fr) 28px; gap: 8px; align-items: center; font-size: 13px }
+.an-wh > div > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.an-wh .an-tr { margin: 0 }
+.an-wh b { text-align: right }
+.an-tips { margin: 10px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.45 }
+.an-tips li::marker { color: var(--ac); font-weight: 800 }
+.an-tips span { color: var(--mu) }
+
+.an-tb { margin-top: 6px }
+.an-th { display: none !important }
+.an-tr2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 6px; padding: 10px 0; border-top: 1px solid var(--bd); font-size: 13px }
+.an-tr2 > b { grid-column: 1 / -1; font-size: 14px }
+.an-tr2 > span[data-l] { font-size: 15px; font-weight: 700 }
+.an-tr2 > span[data-l]::after { content: attr(data-l); display: block; font-size: 12px; font-weight: 400; color: var(--mu) }
+.an-tr2 > .mu { display: none }
+.an-pr { grid-column: 1 / 2; color: var(--mu); font-size: 12px }
+.an-vs { grid-column: 2 / -1; font-size: 12px }
+
+@media (min-width: 1024px) {
+  .an-k { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px }
+  .an-kv b { font-size: 28px }
+  .an-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+  .an-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px }
+  .anb-y, .anb-p svg { height: 150px }
+  .an-th { display: grid !important; color: var(--mu); font-weight: 600; font-size: 12.5px }
+  .an-tr2 { grid-template-columns: minmax(0, 2.2fr) repeat(4, minmax(0, .8fr)) minmax(0, 1.1fr) minmax(0, 1.4fr); gap: 10px; padding: 10px; align-items: center; font-size: 13.5px }
+  .an-tr2 > b { grid-column: auto; font-size: 13.5px }
+  .an-tr2 > span[data-l] { font-size: 13.5px; font-weight: 400; text-align: right }
+  .an-tr2 > span[data-l]::after { display: none }
+  .an-tr2 > .mu { display: block; text-align: right }
+  .an-th > span:nth-child(n+2):nth-child(-n+5) { text-align: right }
+  .an-pr, .an-vs { grid-column: auto; font-size: 13.5px }
+  .an-pr { color: var(--tx) }
+}
+.an > .lnk { align-self: flex-start }
+.an-kv { flex-wrap: wrap; row-gap: 0 }
+.an-kv b { white-space: nowrap }
+@media (max-width: 1023.98px) { .an-kv b { font-size: 20px } }

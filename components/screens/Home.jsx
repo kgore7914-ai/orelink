@@ -3,10 +3,12 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from '../../lib/nav.js'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { useFeed, nwData, prData, evData } from '../../lib/feed.js'
-import { MT, scene, pile, artUri } from '../../lib/art.js'
-import { EA, SVC } from '../../lib/constants.js'
+import { useNews } from '../../lib/news.js'
+import { scene, pile } from '../../lib/art.js'
 import { kycReq, pm, ago } from '../../lib/util.js'
 import { Icon } from '../Icons.jsx'
+import HomeMap from '../home/HomeMap.jsx'
+import { QuickActions, FeaturedMinerals, EquipmentRow, ServicesRow } from '../home/HomeBits.jsx'
 
 function useSwipe(onMove) {
   const p = useRef(null)
@@ -53,7 +55,8 @@ export function VerBanner() {
 }
 
 function News({ feed }) {
-  const d = nwData(feed)
+  const { items, names } = useNews()
+  const d = nwData(feed, items.map((x) => ({ ...x, src: names[x.source_id] })))
   const [i, setI] = useState(0)
   const last = useRef(0)
   const move = (v) => { last.current = Date.now(); setI((x) => (x + v + d.length) % d.length) }
@@ -66,12 +69,12 @@ function News({ feed }) {
   }, [d.length])
   const x = d[i % d.length]
   return (
-    <div className="nc" style={{ '--bg': bgUrl(x.img, x.k) }} {...useSwipe(move)}>
+    <div className={'nc' + (x.img || x.smp ? '' : ' nopic')} style={{ '--bg': x.img || x.smp ? bgUrl(x.img, x.k) : 'none' }} {...useSwipe(move)}>
       <button className="car l" onClick={() => move(-1)} aria-label="Previous">{'‹'}</button>
       <span className="ntag">{x.tag}</span>
       <div className="nwt">{x.t}</div>
       <div className="nws">{x.b || ''}</div>
-      <div className="nwd">{'📅'} {new Date(x.ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</div>
+      <div className="nwd">{'📅'} {new Date(x.ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}{x.src ? ' · ' + x.src : ''}{!x.img && !x.smp ? ' · No picture' : ''}</div>
       <span className="nlive"><i />{x.smp ? 'SAMPLE' : 'LATEST'}</span>
       <button className="car r" onClick={() => move(1)} aria-label="Next">{'›'}</button>
       <Dots n={d.length} i={i % d.length} set={(k) => { last.current = Date.now(); setI(k) }} label="News" />
@@ -87,7 +90,7 @@ function Prices({ quotes }) {
   const x = d[i % d.length], up = x.pct >= 0
   return (
     <>
-      <div className="pc" style={{ '--bg': 'url(' + pile(x.k) + ')' }} {...useSwipe(move)}>
+      <div className={'pc' + (x.img ? ' ph' : '')} style={{ '--bg': 'url(' + (x.img || pile(x.k)) + ')' }} {...useSwipe(move)}>
         <div className="pst"><i />{x.smp ? 'SAMPLE MARKET' : 'ORELINK REFERENCE'}</div>
         <span className="pbm"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#f0a92b" strokeWidth="2" strokeLinejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /></svg>{x.smp ? 'SAMPLE' : 'BENCHMARK'}</span>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 10 }}>
@@ -100,15 +103,15 @@ function Prices({ quotes }) {
           <span className={up ? 'up' : 'dn'}>{(up ? '↑ +' : '↓ ') + x.pct.toFixed(2)}%</span>
           <span className={up ? 'up' : 'dn'}>{(up ? '+' : '') + pm(x.chg)} (24h)</span>
         </div>
-        <div className="pf"><span>{'🕒'} {x.ts ? 'Updated ' + ago(x.ts) + ' ago' : 'Sample values'}</span><span>{x.smp ? 'Source: sample data' : 'Source: OreLink team'}</span></div>
+        <div className="pf"><span>{'🕒'} {x.ts ? 'Updated ' + ago(x.ts) + ' ago' : 'Sample values'}</span><span>{x.smp ? 'Source: sample data' : x.live ? <>Source: <a href="https://metalcharts.org" target="_blank" rel="noopener noreferrer">MetalCharts</a></> : 'Source: OreLink team'}</span></div>
         <button className="car r" onClick={() => move(1)} aria-label="Next price">{'›'}</button>
         <Dots n={d.length} i={i % d.length} set={(k) => { setInfo(false); setI(k) }} label="Price" />
       </div>
       <div className="pbar">
-        <span>{'🔄'} {x.smp ? 'Sample values. Not live prices.' : 'Updated when the OreLink team posts prices.'}</span>
+        <span>{'🔄'} {x.smp ? 'Sample values. Not live prices.' : x.live ? <>Market prices, updated every 4 hours. Metal prices by <a href="https://metalcharts.org" target="_blank" rel="noopener noreferrer">MetalCharts</a>.</> : 'Updated when the OreLink team posts prices.'}</span>
         <button onClick={() => setInfo(!info)}>Sources {'ⓘ'}</button>
       </div>
-      {info && <div className="pinfo">{x.smp ? 'These are sample figures for the demo. Prices posted by the OreLink team replace them. A live exchange feed can be connected later.' : 'Reference prices posted by the OreLink team. They are not a live exchange feed. Always confirm the price with your buyer or seller.'}</div>}
+      {info && <div className="pinfo">{x.live ? 'Gold, silver, platinum, palladium, copper and nickel are market prices from MetalCharts, refreshed every 4 hours. Copper and nickel are shown per tonne. Local Zimbabwe prices are set by the OreLink team. Always confirm the price with your buyer or seller.' : x.smp ? 'These are sample figures for the demo. Prices posted by the OreLink team replace them. A live exchange feed can be connected later.' : 'Reference prices posted by the OreLink team. They are not a live exchange feed. Always confirm the price with your buyer or seller.'}</div>}
     </>
   )
 }
@@ -157,19 +160,48 @@ function Sec({ t, to, ic }) {
   )
 }
 
+// Home or Map: the switch at the top of the home screen (and inside the map).
+const VIEW_KEY = 'ol-home-view'
+function ViewSwitch({ view, set }) {
+  return (
+    <div className="hv-sw" role="group" aria-label="View">
+      <button className={view === 'home' ? 'on' : ''} aria-pressed={view === 'home'} onClick={() => set('home')}><Icon name="home" />Home</button>
+      <button className={view === 'map' ? 'on' : ''} aria-pressed={view === 'map'} onClick={() => set('map')}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15" /></svg>Map
+      </button>
+    </div>
+  )
+}
+
 export default function Home() {
+  const [view, setView] = useState('home')
+  useEffect(() => {
+    try { if (localStorage.getItem(VIEW_KEY) === 'map') setView('map') } catch (e) { /* storage blocked */ }
+  }, [])
+  function set(v) {
+    setView(v)
+    try { localStorage.setItem(VIEW_KEY, v) } catch (e) { /* storage blocked */ }
+  }
+  if (view === 'map') return <HomeMap switcher={<ViewSwitch view={view} set={set} />} />
+  return <HomeList switcher={<ViewSwitch view={view} set={set} />} />
+}
+
+function HomeList({ switcher }) {
   const nav = useNavigate()
   const { feed, quotes } = useFeed()
   return (
     <>
+      <div className="hv-row">{switcher}</div>
       <VerBanner />
-      <div className="hh" style={{ backgroundImage: 'linear-gradient(90deg,rgba(9,13,18,.97) 20%,rgba(9,13,18,.6) 55%,rgba(9,13,18,.1)),url(/img/truck.jpg)' }}>
+      <div className="hh" style={{ backgroundImage: 'linear-gradient(90deg,rgba(9,13,18,.97) 20%,rgba(9,13,18,.6) 55%,rgba(9,13,18,.1)),url(/landing/hero.webp)', backgroundPosition: '62% center' }}>
         <div className="hh2">
           <h1>Build Africa{'’'}s<br /><span>Mining Future.</span></h1>
           <p>OreLink connects buyers, sellers, service providers and contractors across the mining industry.</p>
           <button className="gb" onClick={() => nav('/market')}>Explore Marketplace {'→'}</button>
         </div>
       </div>
+
+      <QuickActions />
 
       <div className="hrow">
         <div>
@@ -186,35 +218,14 @@ export default function Home() {
         </div>
       </div>
 
-      <Sec t="Find minerals" to="/market" />
-      <div className="grid">
-        {MT.map((m) => (
-          <button key={m[0]} className="tile" onClick={() => nav('/market?min=' + encodeURIComponent(m[0]))}>
-            <svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><image href={m[2]} width="160" height="90" preserveAspectRatio="xMidYMid slice" /></svg>
-            <b>{m[0]}</b><span>{m[1]}</span>
-          </button>
-        ))}
-      </div>
+      <Sec ic="gem" t="Featured minerals" to="/market" />
+      <FeaturedMinerals />
 
-      <Sec t="Find equipment" to="/equipment" />
-      <div className="grid">
-        {EA.map((m) => (
-          <button key={m[0]} className="tile" onClick={() => nav('/market?eq=' + encodeURIComponent(m[0]))}>
-            <svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><rect width="160" height="90" fill={m[2]} /><text x="80" y="62" fontSize="44" textAnchor="middle">{m[1]}</text></svg>
-            <b>{m[0]}</b><span>Browse listings</span>
-          </button>
-        ))}
-      </div>
+      <Sec ic="exc" t="Mining equipment" to="/equipment" />
+      <EquipmentRow />
 
-      <Sec t="Services and suppliers" to="/services" />
-      <div className="grid">
-        {SVC.map((c, i) => (
-          <button key={c.c} className="tile" onClick={() => nav('/services?cat=' + i)}>
-            <img src={artUri('s|' + c.c + '|0|' + (i + 1))} alt="" style={{ width: '100%', aspectRatio: 1.4, objectFit: 'cover', borderRadius: 12, display: 'block', marginBottom: 8 }} />
-            <b style={{ fontSize: 15, lineHeight: 1.2 }}>{c.c}</b><span>Browse providers</span>
-          </button>
-        ))}
-      </div>
+      <Sec ic="gear" t="Mining services & suppliers" to="/services" />
+      <ServicesRow />
     </>
   )
 }

@@ -1,6 +1,8 @@
 'use client'
 // Icons copied from the prototype (same SVG paths).
 const P = {
+  gem: <><path d="M6 4h12l3 5-9 11L3 9z" /><path d="M3 9h18M9 4l3 16 3-16" /></>,
+  exc: <path d="M2.5 19h12M3.5 19v-3.5h10V19M8.5 15.5l4.2-7.5 6.3 3.2-2.2 4.3M17.5 9.5l2.8-1.7" />,
   home: <path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
   market: <path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0M9 20v-6h6v6" />,
   plus: <path d="M12 5v14M5 12h14" />,

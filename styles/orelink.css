@@ -61,6 +61,8 @@ header{display:flex;align-items:center;gap:10px}
 .nt{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:8px 0;width:100%;text-align:left;color:var(--tx);font:inherit}
 .nt.new{border-color:var(--ac)}.nt .ic{font-size:24px}
 .sbox select{width:auto;max-width:42%;background:transparent;border:0;border-right:1px solid #d9d9d9;border-radius:0;color:#1d1b18;font-weight:700;padding:10px 6px;outline:0}
+/* the open list follows the white search bar: dark text on white, not on the dark theme */
+.sbox select{color-scheme:light}.sbox select option{background:#fff;color:#1d1b18;font-weight:600}
 .svf0 label{margin-top:12px}
 .card.sv{padding:16px;margin:12px 0}.sv .tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.svn{color:var(--mu);margin:6px 0 10px;font-size:14px}.svm{display:flex;gap:16px;font-size:14px;margin-bottom:12px;flex-wrap:wrap}.svft{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--bd);padding-top:10px}
 .svft{flex-wrap:wrap}.svft>.sub{flex:1 1 100%}.svft>span:last-child{display:flex;gap:8px;flex-wrap:wrap}
@@ -179,8 +181,9 @@ nav{left:0;right:0;margin:0 auto;max-width:480px;width:100%}
 .lk .otp{background:#0b1118;border:1px solid rgba(255,255,255,.18);color:#f2f4f7}.lk .wl-wm{align-self:flex-start;margin-bottom:10px}
 .wl-sep{display:flex;align-items:center;gap:10px;color:#9aa3b2;margin:14px 0;font-size:13px}.wl-sep:before,.wl-sep:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.15)}
 .lk .fp{display:flex;align-items:center;justify-content:center;gap:10px}.lk .fp svg{width:22px;height:22px;stroke:#1b1405;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-:root[data-theme="light"]{--bg:#f4f1ea;--card:#ffffff;--tx:#1b1f24;--mu:#646b75;--ac:#c77900;--ac2:#1b1405;--ok:#1f8a4c;--wa:#8f6200;--bd:#e0dacd;color-scheme:light}
-.thm{display:flex;gap:8px;margin-top:10px}.thm button{flex:1;padding:12px 6px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-weight:600;font-size:14px}.thm button.on{border-color:var(--ac);color:var(--ac);background:var(--card);box-shadow:0 0 0 1px var(--ac) inset}
+/* light theme colours: styles/light.css */
+.thm{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:4px;margin-top:10px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:4px}.thm button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 8px;border:0;border-radius:9px;background:transparent;color:var(--mu);font:inherit;font-weight:700;font-size:14px;white-space:nowrap;cursor:pointer}.thm button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.thm button.on{background:#f0a92b;color:#1b1405}.thm-n{font-size:12.5px;color:var(--mu);margin-top:10px}.thm2{grid-template-columns:1fr 1fr}
+.mnu{display:inline-flex;flex-direction:column;gap:2px;width:16px;height:18px;padding:0 0 2px;border:1.5px solid currentColor;border-radius:4px;overflow:hidden;box-sizing:border-box;flex:none}.mnu b{display:block;height:5px;background:currentColor}.mnu-light b{background:none;border-bottom:1.5px solid currentColor;height:4px}.mnu span{display:block;height:1.5px;margin:0 3px;background:currentColor;opacity:.7}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}.top header{position:static}body.wel .top{display:none}
 .tape2{display:flex;align-items:stretch;height:34px;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);background:var(--card);overflow:hidden;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}.tape2[hidden]{display:none}
 .tkl{flex:none;display:flex;align-items:center;padding:0 10px;font-size:10px;font-weight:800;letter-spacing:.5px;color:#1b1405;background:var(--ac)}
@@ -238,3 +241,138 @@ body.wel main{padding:0}
 .wl-bob{animation:wlB 3.4s ease-in-out infinite alternate}.wl-c2 .wl-bob{animation-delay:-1.1s}.wl-c3 .wl-bob{animation-delay:-2.2s}
 @keyframes wlB{from{transform:translateY(-2px)}to{transform:translateY(3px)}}
 @media (prefers-reduced-motion:reduce){.wl-art *{animation-play-state:paused!important;animation-delay:-5.5s!important}.wl-bob{animation:none!important}}
+
+/* Added for the web app: buttons that cannot be pressed yet look faded. */
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* Added for the web app: listing page and live map. */
+.lst-img{height:auto!important;aspect-ratio:16/10;max-height:440px;margin-top:10px}
+.olmap{height:260px;width:100%;background:#0d1319}
+.mbsat{position:absolute;left:10px;top:10px;z-index:2;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.mapboxgl-map{font:inherit}
+/* Payment reference box: gold outline so it is easy to find. */
+.payref{border:2px solid var(--ac)!important}
+
+/* Added for the web app: chats. */
+.chp.has-open .chl{display:none}
+.chp:not(.has-open) .chv{display:none}
+.chtile{text-align:left}
+.chtile.on{border-color:var(--ac)}
+.cmsg{white-space:pre-wrap;word-break:break-word}
+.ctime{font-size:11px;color:var(--mu);margin-top:4px;text-align:right}
+/* Feed page: the price tape sits inside the page, not under the header. */
+.feed-tape{margin:0 -16px 12px}
+.feed-tape .tape2{position:static}
+/* Live ticker (approved design: pulsing LIVE label, trend badges, metal dot) */
+.tkl.tk-live{gap:7px;background:rgba(47,211,122,.1);color:#2fd37a;border-right:1px solid rgba(47,211,122,.25)}
+.tkl.tk-live i{width:9px;height:9px;border-radius:50%;background:#2fd37a;animation:tkpu 1.6s ease-out infinite}
+.tkl.tk-live b{font-weight:800}
+@keyframes tkpu{0%{box-shadow:0 0 0 0 rgba(47,211,122,.6)}100%{box-shadow:0 0 0 9px rgba(47,211,122,0)}}
+.tki .tk-dot{width:8px;height:8px;border-radius:50%;flex:none}
+.tki .tk-chg{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-weight:700;font-size:11.5px;padding:2px 7px;border-radius:6px}
+.tki .tk-chg svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tki .tk-chg.up{color:#2fd37a;background:rgba(47,211,122,.13)}
+.tki .tk-chg.dn{color:#ef5350;background:rgba(239,83,80,.13)}
+:root[data-theme="light"] .tkl.tk-live{color:#15803d;background:rgba(21,128,61,.1);border-right-color:rgba(21,128,61,.25)}
+:root[data-theme="light"] .tkl.tk-live i{background:#16a34a}
+:root[data-theme="light"] .tki .tk-chg.up{color:#15803d;background:rgba(21,128,61,.1)}
+:root[data-theme="light"] .tki .tk-chg.dn{color:#c62828;background:rgba(198,40,40,.09)}
+@media (max-width:700px){.tkl.tk-live b{display:none}}
+@media (prefers-reduced-motion:reduce){.tkl.tk-live i{animation:none}}
+/* Help page: follow the OreLink WhatsApp channel */
+.wa-ch{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--tx);border-color:#25d36655}
+.wa-ch b{display:block}
+.wa-ic{width:42px;height:42px;border-radius:12px;background:#25d36622;color:#25d366;display:grid;place-items:center;flex:none}
+.wa-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
+.wa-go{margin-left:auto;background:#25d366;color:#05230f;font-weight:700;font-size:13px;border-radius:9px;padding:7px 12px;flex:none}
+/* Sign-up step 2: contact details + code choice */
+.su-rq{color:var(--ac)}
+.su-pw{position:relative}.su-pw input{padding-right:44px}
+.su-pw button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;color:var(--mu);display:flex;align-items:center;justify-content:center;padding:0}
+.su-pw svg{width:19px;height:19px}
+.wz .su-h3{font-size:15px;margin:20px 0 6px}
+.su-ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.su-op{position:relative;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;color:var(--tx);font:inherit;cursor:pointer}
+.su-op.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}
+.su-op svg{width:26px;height:26px;display:block;margin-bottom:6px}
+.su-op b{display:block;font-size:14px}.su-op span{display:block;font-size:12px;color:var(--mu);line-height:1.35}
+.su-rd{position:absolute;top:10px;right:10px;width:16px;height:16px;border-radius:50%;border:2px solid var(--bd)}
+.su-op.on .su-rd{border-color:var(--ac);background:radial-gradient(var(--ac) 45%,transparent 50%)}
+.su-lock{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--mu);background:var(--card);border:1px dashed var(--bd);border-radius:8px;padding:8px 10px;margin:12px 0 0}
+.su-lock svg{flex:none;width:15px;height:15px;margin-top:2px}
+.su-to{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:12px 0 0}
+.su-to svg{width:26px;height:26px;flex:none}
+.su-to b{display:block;font-size:15px}.su-to span{font-size:12px;color:var(--mu)}
+.su-ed{margin-left:auto;background:none;border:0;color:var(--ac);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+/* Marketplace tiles.
+   Phone and tablet: Facebook Marketplace size (4:3 photo, one badge, price, title, district + amount), six whole tiles on screen.
+   Laptop: the original card (seller, grade, price, + button), made shorter: a wide 16:9 photo and the + beside the price. */
+.mbg,.mc{display:none}
+@media (max-width:1023.98px){
+  .mbg{display:flex;align-items:center;gap:4px;position:absolute;top:7px;left:7px;max-width:calc(100% - 14px);font-size:10.5px;font-weight:600;line-height:1.3;padding:2px 8px;border-radius:999px;background:rgba(9,13,18,.78);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mbg.v{background:#1d6a49;color:#d9fbe9}
+  .mt .mi .mbg svg{width:11px!important;height:11px!important;flex:none}
+  .mbg.w{background:#f0a92b;color:#1b1405}
+  .mg{gap:10px 6px}
+  .mt{background:none;border:0;border-radius:0;overflow:visible}
+  .mt .mi{aspect-ratio:4/3!important;border-radius:10px;overflow:hidden}
+  .mt .mb,.mt .mplus,.mt .mv,.mt .mk{display:none}
+  .mc{display:block;padding:0 2px}
+  .mc1{margin-top:5px;font-size:14.5px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mc1 span{font-size:12px;font-weight:500;color:var(--mu)}
+  .mc2{font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mc3{font-size:11.5px;line-height:1.3;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mc3.x{color:#e5534b;font-weight:600}
+  :root[data-theme="light"] .mt{box-shadow:none!important}
+}
+@media (min-width:1024px){
+  .mt .mi{aspect-ratio:16/9!important}
+  .mt .mb{padding:10px 12px 12px}
+  .mt .mpr{padding-right:48px}
+  .mplus{bottom:12px;right:12px;width:36px;height:36px;font-size:22px}
+}
+/* Marketplace search bar: gold outline and gold search button (phone and laptop, both themes).
+   Phone and tablet: a slim pill like Facebook's and no filter chips under it. */
+.mkp .sbox{border:1.5px solid #f0a92b;padding:4px 5px 4px 14px}
+.sbgo{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:#f0a92b;color:#1b1405;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.sbgo svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mkp .sbox input{flex:1;min-width:0}
+/* Laptop: the same slim pill, a little bigger; the filter chips stay under it */
+@media (min-width:1024px){
+  .mkp .sbox{height:46px;padding:0 5px 0 18px;gap:8px;margin-bottom:12px}
+  .mkp .sbox select{font-size:15px;padding:6px 10px 6px 0}
+  .mkp .sbox input{font-size:15px;padding:6px 0}
+  .sbgo{width:34px;height:34px}.sbgo svg{width:16px;height:16px}
+}
+@media (max-width:1023.98px){
+  .mkchips{display:none}
+  .mkp .sbox{height:42px;padding:0 4px 0 12px;gap:6px;margin-bottom:12px}
+  .mkp .sbox select{font-size:14px;padding:6px 6px 6px 0;max-width:34%}
+  .mkp .sbox input{font-size:14px;padding:6px 0}
+  .sbgo{width:32px;height:32px}.sbgo svg{width:15px;height:15px}
+}
+/* Dark theme: dark fill inside the gold outline, phone and laptop */
+@media all{
+  :root:not([data-theme="light"]) .mkp .sbox{background:#151c24}
+  :root:not([data-theme="light"]) .mkp .sbox select{color:#f2f4f7;border-right-color:#2a3440;color-scheme:dark}
+  :root:not([data-theme="light"]) .mkp .sbox select option{background:#151c24;color:#f2f4f7}
+  :root:not([data-theme="light"]) .mkp .sbox input{color:#f2f4f7}
+  :root:not([data-theme="light"]) .mkp .sbox input::placeholder{color:#8b95a1}
+}
+/* Event form: "Add from a link" */
+.ff-link{border:1px dashed var(--ac);border-radius:12px;padding:4px 12px 12px;margin:10px 0 6px}
+.ff-lrow{display:flex;gap:8px;align-items:center}.ff-lrow input{flex:1;min-width:0}.ff-lrow .btn{flex:none;margin:0;padding:10px 12px;white-space:nowrap}
+/* Help and legal pages */
+.card.lg p{margin:0 0 10px;line-height:1.6}
+.card.lg ul,.card.lg ol,details.card ul,details.card ol{margin:6px 0 10px;padding-left:20px;line-height:1.6}
+.card.lg li,details.card li{margin:3px 0}
+.lg-it{padding:10px 0;border-top:1px solid var(--bd)}
+.lg-it:first-child{border-top:0;padding-top:0}
+.lg-it p.sub{margin:4px 0 0;line-height:1.6}
+.hp-jump{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:6px 0 4px;scrollbar-width:none}
+.hp-jump::-webkit-scrollbar{display:none}
+.hp-jump a{flex:none;padding:7px 12px;border:1px solid var(--bd);border-radius:999px;font-size:13px;font-weight:600;color:var(--tx);text-decoration:none;background:var(--card)}
+.hp-jump a:hover{border-color:var(--ac)}
+.hp-sec{scroll-margin-top:80px}
+.hp-sec h3{margin:18px 0 8px;font-size:16px}
+.su-terms{margin:14px 0 6px;line-height:1.55}

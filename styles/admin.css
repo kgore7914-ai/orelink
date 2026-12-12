@@ -1,0 +1,302 @@
+/* Admin dashboard, built to the approved design "OreLink – Admin dashboard".
+   The admin area has its own full-screen frame (see components/Shell.jsx).
+   Colours come from the theme: dark mode uses its solid gold accent,
+   light mode gets the brown-to-gold gradient from styles/light.css. */
+
+body.admb { background: var(--bg) }
+.admx-root { min-height: 100vh }
+.admx { min-height: 100vh; color: var(--tx); font-size: 14px }
+.admx svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none }
+.admx button, .adc-dr button, .adc-md button { font-family: inherit; font-size: inherit; cursor: pointer }
+
+/* ---- laptop menu (hidden on phones) ---- */
+.admx-sb { display: none }
+.admx-sbh { font-size: 11px; letter-spacing: .1em; color: var(--mu); margin: 18px 12px 6px; font-weight: 700 }
+.admx-si { display: flex; gap: 12px; align-items: center; width: 100%; padding: 10px 12px; border-radius: 10px; border: 0; background: none; color: var(--mu); text-align: left; font-size: 14px; font-weight: 500 }
+.admx-si:hover { color: var(--tx); background: rgba(127, 127, 127, .08) }
+.admx-si.on { background: var(--ac); color: var(--ac2); font-weight: 600 }
+.admx-ct { margin-left: auto; font-size: 11px; background: #e5534b; color: #fff; border-radius: 99px; padding: 1px 7px; font-weight: 700 }
+
+/* ---- phone top bar, bottom bar and More sheet ---- */
+.admx-pt { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px; background: var(--card); border-bottom: 1px solid var(--bd) }
+.admx-plogo { width: 100px; height: auto; display: block }
+.admx-pill { font-size: 11px; font-weight: 800; letter-spacing: .08em; padding: 4px 9px; border-radius: 7px; background: rgba(240, 169, 43, .14); color: var(--ac) }
+.admx-pn { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); border-top: 1px solid var(--bd); padding: 8px 6px calc(10px + env(safe-area-inset-bottom, 0px)) }
+.admx-pn button { position: relative; background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11.5px; color: var(--mu); padding: 4px 0 }
+.admx-pn button svg { width: 21px; height: 21px }
+.admx-pn button.on { color: var(--ac) }
+.admx-pn i { position: absolute; top: 0; left: calc(50% + 6px); font-style: normal; font-size: 10px; font-weight: 700; background: #e5534b; color: #fff; border-radius: 99px; padding: 0 5px }
+.admx-more { position: fixed; left: 0; right: 0; bottom: 0; z-index: 61; background: var(--card); border-top: 1px solid var(--bd); border-radius: 20px 20px 0 0; padding: 14px 12px calc(84px + env(safe-area-inset-bottom, 0px)); animation: adcUp .25s ease-out }
+
+/* ---- page ---- */
+.admx-main { padding: 16px 14px 100px; min-width: 0; max-width: none; margin: 0 }
+.admx-top { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px }
+.admx-top h1 { font-size: 24px; margin: 0; color: var(--tx) }
+.admx-sub { color: var(--mu); margin-top: 4px; font-size: 14px }
+.admx-g { background: var(--ac); color: var(--ac2); border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 700; display: inline-flex; gap: 8px; align-items: center; justify-content: center; white-space: nowrap }
+.admx-g:disabled { opacity: .6 }
+.admx-o { background: var(--card); color: var(--tx); border: 1px solid var(--bd); border-radius: 10px; padding: 9px 14px; font-weight: 600; white-space: nowrap }
+.admx-top > .admx-o { align-self: flex-start }
+.admx-lnk { background: none; border: 0; color: var(--ac); font-weight: 600; padding: 0 }
+
+.admx-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px }
+.admx-st { text-align: left; background: var(--card); border: 1px solid var(--bd); border-radius: 14px; padding: 10px; color: var(--tx) }
+.admx-st span { color: var(--mu); font-size: 11px; display: block }
+.admx-st b { font-size: 19px; display: block; margin-top: 4px }
+.admx-st.al b { color: var(--ac) }
+
+.admx-tabs { display: flex; gap: 4px; background: var(--card); border: 1px solid var(--bd); border-radius: 12px; padding: 4px; margin-bottom: 14px; overflow-x: auto; scrollbar-width: none }
+.admx-tabs button { border: 0; background: none; padding: 8px 12px; border-radius: 9px; color: var(--mu); font-weight: 600; white-space: nowrap; font-size: 14px }
+.admx-tabs button.on { background: var(--bg); color: var(--tx) }
+.admx-tabs i { font-style: normal; opacity: .6; margin-left: 6px; font-weight: 500 }
+
+.admx-tag { font-size: 11px; font-weight: 800; letter-spacing: .06em; border-radius: 6px; padding: 3px 8px; width: max-content; display: inline-block; background: rgba(240, 169, 43, .14); color: var(--ac) }
+.admx-tag.ok { background: rgba(76, 175, 80, .12); color: #4caf50 }
+.admx-tag.red { background: rgba(229, 83, 75, .12); color: #e5534b }
+.admx-tag.up { background: rgba(91, 141, 239, .13); color: #5b8def }
+.admx-tag.mu { background: rgba(127, 127, 127, .14); color: var(--mu) }
+.admx-foot { color: var(--mu); font-size: 12.5px; margin-top: 12px }
+
+/* overview */
+.admx-ov { display: grid; gap: 14px }
+.admx-box { background: var(--card); border: 1px solid var(--bd); border-radius: 16px; padding: 6px 0 }
+.admx-bh { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px 8px }
+.admx-bh b { font-size: 15px }
+.admx-li { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--bd); padding: 12px 16px; color: var(--tx) }
+.admx-li > span:nth-child(2) { flex: 1; min-width: 0 }
+.admx-li b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.admx-li em { display: block; font-style: normal; color: var(--mu); font-size: 12.5px; margin-top: 2px }
+.admx-av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(240, 169, 43, .14); color: var(--ac); font-weight: 800; flex: none }
+.admx-av.red { background: rgba(229, 83, 75, .12); color: #e5534b }
+.admx-empty { padding: 14px 16px 16px; color: var(--mu); font-size: 13.5px; border-top: 1px solid var(--bd) }
+
+/* the older review screens inside the new frame */
+.admx-main .card { margin-top: 0 }
+
+/* ---- content table ---- */
+.adc-bar { display: flex; gap: 8px; margin-bottom: 12px }
+.adc-q { flex: 1; display: flex; gap: 8px; align-items: center; background: var(--card); border: 1px solid var(--bd); border-radius: 10px; padding: 0 12px; color: var(--mu); min-width: 0 }
+.adc-q input { font-size: 14px !important; height: 38px; flex: 1; min-width: 0; background: none !important; border: 0 !important; color: var(--tx); padding: 10px 0 !important; margin: 0 !important; font: inherit; outline: none; box-shadow: none !important }
+.adc-lab { height: 40px; font-size: 14px !important; width: auto !important; margin: 0 !important; background: var(--card); border: 1px solid var(--bd); border-radius: 10px; color: var(--tx); padding: 0 10px; font: inherit; font-size: 13.5px; font-weight: 600; max-width: 42% }
+.adc-tbl { background: var(--card); border: 1px solid var(--bd); border-radius: 14px; overflow: hidden }
+.adc-r { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px; border-top: 1px solid var(--bd) }
+.adc-r:first-child { border-top: 0 }
+.adc-h { display: none }
+.adc-th { width: 56px; height: 56px; border-radius: 10px; overflow: hidden; background: radial-gradient(70% 70% at 50% 55%, rgba(201, 138, 28, .35), var(--bd)); display: grid; place-items: center }
+.adc-th img { width: 100%; height: 100%; object-fit: cover }
+.adc-th img.a3 { width: 78%; height: 80%; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,.4)) }
+.adc-th.art img { width: 78%; height: 80%; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .45)) }
+.adc-cal { background: var(--ac); color: var(--ac2); display: flex; flex-direction: column; justify-content: center; align-items: center; line-height: 1.1 }
+.adc-cal b:first-child { font-size: 10px; letter-spacing: .1em }
+.adc-cal b:last-child { font-size: 20px }
+.adc-tt { min-width: 0 }
+.adc-tt b { display: block; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px }
+.adc-tt span { color: var(--mu); font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.adc-c3, .adc-c4 { display: none }
+.adc-c5 { grid-column: 2; grid-row: 2; margin-top: -6px; font-size: 12.5px; color: var(--mu) }
+.adc-acts { grid-column: 3; grid-row: 1 / 3; display: flex; flex-direction: column; gap: 6px }
+.adc-ib { width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--bd); background: var(--bg); color: var(--tx); display: grid; place-items: center; padding: 0 }
+.adc-ib:hover { border-color: var(--ac); color: var(--ac) }
+.adc-ib.del:hover { border-color: #e5534b; color: #e5534b }
+.adc-ib svg, .adc-wi svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+
+/* ---- edit panel, delete check, toast ---- */
+.adc-scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); z-index: 60 }
+.adc-dr { position: fixed; left: 0; right: 0; bottom: 0; top: 6%; z-index: 61; background: var(--card); border-top: 1px solid var(--bd); border-radius: 20px 20px 0 0; display: flex; flex-direction: column; animation: adcUp .3s cubic-bezier(.2, .8, .2, 1) }
+@keyframes adcUp { from { transform: translateY(100%) } }
+@keyframes adcIn { from { transform: translateX(100%) } }
+.adc-drh { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--bd) }
+.adc-drh b { font-size: 17px }
+.adc-drb { padding: 8px 20px 20px; overflow: auto; flex: 1 }
+.adc-drb .card { border: 0; padding: 0; background: none; margin: 0 }
+.adc-drb label { display: block; font-size: 12.5px; color: var(--mu); margin: 14px 0 6px; font-weight: 600 }
+.adc-drb input, .adc-drb textarea, .adc-drb select { width: 100%; margin: 0; background: var(--bg); border: 1px solid var(--bd); border-radius: 10px; padding: 10px 12px; color: var(--tx); font: inherit }
+.adc-drb textarea { min-height: 96px; resize: vertical }
+.adc-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.adc-prev { position: relative; display: block; height: 150px; border-radius: 14px; overflow: hidden; margin: 12px 0 0 !important; background: radial-gradient(70% 80% at 70% 50%, rgba(201, 138, 28, .35), var(--bd)); cursor: pointer }
+.adc-prev img { width: 100%; height: 100%; object-fit: cover }
+.adc-prev.art img { position: absolute; right: 8%; top: 12%; width: auto; height: 76%; object-fit: contain }
+.adc-prev .admx-tag { position: absolute; left: 14px; top: 14px; background: var(--card) }
+.adc-prev em { position: absolute; left: 14px; bottom: 12px; font-style: normal; font-size: 12px; background: rgba(0, 0, 0, .6); color: #fff; padding: 4px 9px; border-radius: 7px }
+.adc-drf { display: flex; gap: 10px; padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--bd) }
+.adc-drf .admx-g { flex: 1 }
+.adc-dang { margin-right: auto; color: #e5534b; background: none; border: 1px solid rgba(229, 83, 75, .45); border-radius: 10px; padding: 9px 14px; font-weight: 600 }
+.adc-md { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 62; width: 400px; max-width: calc(100% - 32px); background: var(--card); border: 1px solid var(--bd); border-radius: 18px; padding: 24px; color: var(--tx) }
+.adc-md h3 { margin: 0 0 8px }
+.adc-md p { color: var(--mu); line-height: 1.55; margin: 0 0 16px }
+.adc-md p b { color: var(--tx) }
+.adc-md label { display: block; font-size: 12.5px; color: var(--mu); margin-bottom: 6px; font-weight: 600 }
+.adc-md input { width: 100%; margin: 0 0 16px; background: var(--bg); border: 1px solid var(--bd); border-radius: 10px; padding: 10px 12px; color: var(--tx); font: inherit }
+.adc-wi { width: 46px; height: 46px; border-radius: 12px; background: rgba(229, 83, 75, .12); color: #e5534b; display: grid; place-items: center; margin-bottom: 14px }
+.adc-mdr { display: flex; gap: 10px; justify-content: flex-end }
+.adc-red { background: #c62828; border: 0; color: #fff; border-radius: 10px; padding: 10px 16px; font-weight: 700 }
+.adc-toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 70; background: #15803d; color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 14px }
+
+/* ---- laptop ---- */
+@media (min-width: 1024px) {
+  .admx { display: grid; grid-template-columns: 230px minmax(0, 1fr) }
+  .admx-pt, .admx-pn, .admx-more { display: none }
+  .admx-sb { display: flex; flex-direction: column; gap: 2px; position: sticky; top: 0; height: 100vh; overflow: auto; background: var(--card); border-right: 1px solid var(--bd); padding: 18px 14px }
+  .admx-logo { width: 118px; height: auto; margin: 4px 8px 10px; display: block }
+  .admx-main { padding: 26px 32px 60px }
+  .admx-top { flex-direction: row; justify-content: space-between; align-items: flex-start }
+  .admx-top h1 { font-size: 24px }
+  .admx-top > .admx-o { align-self: center }
+  .admx-stats { grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 22px }
+  .admx-st { padding: 14px 16px }
+  .admx-st span { font-size: 12.5px }
+  .admx-st b { font-size: 24px }
+  .admx-tabs { width: max-content }
+  .admx-tabs button { padding: 8px 14px }
+  .admx-ov { grid-template-columns: repeat(3, 1fr); align-items: start }
+  .adc-lab { max-width: none }
+  .adc-r { grid-template-columns: 64px minmax(0, 1fr) 120px 140px 150px 92px; gap: 14px; padding: 12px 16px }
+  .adc-h { display: grid; font-size: 11.5px; letter-spacing: .06em; font-weight: 700; color: var(--mu); text-transform: uppercase; padding: 10px 16px; background: var(--bg) }
+  .adc-th { width: 64px; height: 46px; border-radius: 9px }
+  .adc-tt span { -webkit-line-clamp: 1 }
+  .adc-c3, .adc-c4 { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--mu) }
+  .adc-c5 { grid-column: auto; grid-row: auto; margin: 0; font-size: 13px }
+  .adc-acts { grid-column: auto; grid-row: auto; flex-direction: row; justify-content: flex-end }
+  .adc-dr { left: auto; top: 0; width: 470px; border-radius: 0; border-top: 0; border-left: 1px solid var(--bd); animation-name: adcIn }
+  .adc-toast { bottom: 24px }
+}
+.adc-prev img.a3 { position: absolute; right: 8%; top: 12%; width: auto; height: 76%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0,0,0,.45)) }
+.adc-noimg { width: 100%; height: 100%; display: grid; place-items: center; color: var(--ac); background: rgba(240, 169, 43, .1) }
+.adc-noimg svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.adc-prev .adc-noimg svg { width: 40px; height: 40px }
+
+/* "Publish to WhatsApp" on news stories and listings (approved design "OreLink – WhatsApp channel posts") */
+.adc-wa { width: 36px; height: 36px; border-radius: 9px; border: 1px solid #1a8f4e; background: #1a8f4e; color: #fff; display: grid; place-items: center; padding: 0 }
+.adc-wa svg.wa { width: 19px; height: 19px; fill: currentColor; stroke: none }
+.adc-wa span { display: none }
+.adc-wa:hover { background: #157a42 }
+.adc-wa.sent { background: rgba(26, 143, 78, .16); color: #2fd37a }
+.adc-wa.sent:hover { background: rgba(26, 143, 78, .26) }
+:root[data-theme="light"] .adc-wa.sent { color: #157a42 }
+.wap-sent { margin: 8px 0 12px; padding: 10px 12px; border-radius: 10px; background: rgba(26, 143, 78, .14); color: #2fd37a; font-size: 13.5px; font-weight: 600 }
+:root[data-theme="light"] .wap-sent { color: #157a42 }
+.wap-img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 10px; margin-top: 8px; background: #0d1319 }
+.wap-noimg { margin-top: 8px; padding: 14px; border: 1px dashed var(--bd); border-radius: 10px; color: var(--mu); font-size: 13px }
+.wap-txt { margin: 12px 0; background: #0b141a; color: #d7dde3; border: 1px solid #1f2c34; border-radius: 10px; padding: 12px; font: 12.5px/1.5 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word }
+.wap-steps { list-style: none; counter-reset: w; margin: 0; padding: 0 }
+.wap-steps li { counter-increment: w; display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; border-top: 1px solid var(--bd) }
+.wap-steps li:first-child { border-top: 0 }
+.wap-steps li::before { content: counter(w); flex: none; width: 24px; height: 24px; border-radius: 50%; background: #f0a92b; color: #1b1405; font-weight: 800; font-size: 13px; display: grid; place-items: center }
+.wap-steps li span { flex: 1 }
+.wap-b { flex: none; border: 1px solid var(--bd); background: var(--bg); color: var(--tx); border-radius: 9px; padding: 8px 12px; font-weight: 700; font-size: 13px; text-decoration: none; white-space: nowrap }
+.wap-b.gold { background: #f0a92b; border-color: #f0a92b; color: #1b1405 }
+.wap-b.green { background: #1a8f4e; border-color: #1a8f4e; color: #fff }
+.wap-b.line { border-color: var(--ac); color: var(--ac) }
+.wap-b:disabled { opacity: .5 }
+.wap-note { font-size: 12px; color: var(--mu); margin: 12px 0 0 }
+@media (min-width: 1024px) {
+  .adc-r { grid-template-columns: 64px minmax(0, 1fr) 120px 140px 130px 292px }
+  .adc-wa { width: auto; padding: 0 12px; gap: 7px; display: inline-flex; align-items: center; font-weight: 700; font-size: 13px; white-space: nowrap }
+  .adc-wa span { display: inline }
+  .adc-wa.sent { border-color: transparent; font-weight: 600 }
+}
+
+/* ---------- Admin › Overview (approved design "OreLink – Admin overview") ---------- */
+.aov-top { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 16px }
+.aov-top h1 { font-size: 24px; margin: 0; color: var(--tx) }
+.aov-top p { margin: 3px 0 0; color: var(--mu); font-size: 14px }
+.aov-sp { flex: 1 }
+.aov-seg { display: flex; border: 1px solid var(--bd); border-radius: 12px; overflow: hidden; background: var(--card) }
+.aov-seg button { border: 0; background: transparent; color: var(--mu); font: inherit; font-weight: 600; font-size: 13px; padding: 8px 12px; cursor: pointer }
+.aov-seg button.on { background: rgba(240,169,43,.14); color: #f0a92b }
+.aov { display: flex; flex-direction: column; gap: 14px }
+.aov-left, .aov-right { display: contents }
+.aov-kpis { order: 1 } .aov-tasks { order: 2 } .aov-growth { order: 3 } .aov-feature { order: 4 } .aov-low { order: 5 }
+.aov-card { background: var(--card); border: 1px solid var(--bd); border-radius: 18px; padding: 14px 16px }
+.aov-ch { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap }
+.aov-ch b { font-size: 15px; color: var(--tx) }
+.aov-a { color: #f0a92b; font-weight: 600; font-size: 13px; text-decoration: none }
+.aov-muted { color: var(--mu); font-size: 12px }
+
+.aov-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.aov-kpi { position: relative; text-align: left; font: inherit; color: var(--tx); background: var(--card); border: 1px solid var(--bd); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; cursor: pointer }
+.aov-ic { width: 34px; height: 34px; border-radius: 11px; background: rgba(240,169,43,.12); display: flex; align-items: center; justify-content: center; flex: none }
+.aov-ic svg { width: 17px; height: 17px; stroke: #f0a92b; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round }
+.aov-kpi .aov-ic { margin-bottom: 9px }
+.aov-v { font-size: 22px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15 }
+.aov-l { color: var(--mu); font-size: 13px }
+.aov-d { position: absolute; top: 14px; right: 12px; font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 2px 8px }
+.aov-d.up { color: #22c55e; background: rgba(34,197,94,.12) } .aov-d.dn { color: #ef4444; background: rgba(239,68,68,.12) }
+.aov-meter { display: block; height: 6px; border-radius: 99px; background: var(--bd); margin-top: 10px; overflow: hidden }
+.aov-meter i { display: block; height: 100%; background: #f0a92b; border-radius: 99px; transition: width .4s }
+.aov-sub { font-size: 11.5px; color: var(--mu); margin-top: 6px }
+.aov-sub u { color: #f0a92b; text-decoration: none; font-weight: 600; margin-left: 4px; cursor: pointer }
+
+.aov-leg { display: flex; gap: 14px; font-size: 12.5px; color: var(--mu) }
+.aov-leg i, .aov-gl i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px }
+.aov-leg i.g, .aov-gl i.g { background: #f0a92b } .aov-leg i.s, .aov-gl i.s { background: #c9ced6 } .aov-gl i.w { background: var(--bd); border: 1px solid var(--mu) }
+.aov-hero { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 4px }
+.aov-hero small { display: block; color: var(--mu); font-size: 12px } .aov-hero strong { font-size: 18px; color: var(--tx) }
+.aov-chart { position: relative }
+.aov-chart svg { display: block; width: 100%; height: auto }
+.aov-grid { stroke: var(--bd) } .aov-ax { fill: var(--mu); font-size: 11px }
+.aov-bar { fill: #f0a92b }
+.aov-line { fill: none; stroke: #c9ced6; stroke-width: 2 }
+.aov-dot { fill: #c9ced6; stroke: var(--card); stroke-width: 2 }
+.aov-tt { position: absolute; pointer-events: none; background: var(--card); border: 1px solid var(--bd); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; color: var(--tx); box-shadow: 0 8px 24px rgba(0,0,0,.25); white-space: nowrap; z-index: 2 }
+.aov-tt b { display: block; margin-bottom: 2px }
+
+.aov-low { display: grid; grid-template-columns: 1fr; gap: 14px }
+.aov-hb { display: flex; align-items: center; gap: 10px; margin: 9px 0; font-size: 13px }
+.aov-hb span:first-child { width: 110px; color: var(--mu); flex: none }
+.aov-tr { flex: 1; height: 10px; background: var(--bd); border-radius: 99px; overflow: hidden }
+.aov-tr i { display: block; height: 100%; background: #f0a92b; border-radius: 99px; min-width: 0 }
+.aov-hb b { width: 34px; text-align: right; color: var(--tx) }
+.aov-ac { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--bd) }
+.aov-ac:first-of-type { border-top: 0 }
+.aov-av { width: 30px; height: 30px; border-radius: 50%; background: rgba(240,169,43,.12); color: #f0a92b; font-weight: 800; font-size: 11.5px; display: flex; align-items: center; justify-content: center; border: 1.5px solid rgba(240,169,43,.5); flex: none }
+.aov-at { flex: 1; min-width: 0 }
+.aov-at b { display: block; font-size: 13px; color: var(--tx); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.aov-at span { display: block; color: var(--mu); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.aov-pill { font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 3px 9px; white-space: nowrap; flex: none }
+.aov-pill.ok { color: #22c55e; background: rgba(34,197,94,.12) } .aov-pill.wait { color: #f59e0b; background: rgba(245,158,11,.14) }
+.aov-pill.bad { color: #ef4444; background: rgba(239,68,68,.12) } .aov-pill.gold { color: #f0a92b; background: rgba(240,169,43,.12) }
+.aov-empty { color: var(--mu); font-size: 13px; padding: 6px 0 }
+
+.aov-feature { background: linear-gradient(160deg, #1a140a, var(--card) 70%); border-color: rgba(240,169,43,.35) }
+:root[data-theme="light"] .aov-feature { background: linear-gradient(160deg, #fff6e6, var(--card) 70%) }
+.aov-gauge { display: block; width: 100%; max-width: 240px; margin: 2px auto 0 }
+.aov-arc { fill: none; stroke-width: 20; stroke-linecap: round }
+.aov-arc.g { stroke: #f0a92b } .aov-arc.s { stroke: #c9ced6 } .aov-arc.w { stroke: var(--bd) }
+.aov-gv { fill: var(--tx); font-size: 34px; font-weight: 800 }
+.aov-gl { display: flex; font-size: 12.5px; color: var(--tx); margin-top: 6px }
+.aov-gl div { flex: 1; text-align: center } .aov-gl b { display: block; font-size: 17px }
+.aov-gl i { border-radius: 50%; width: 8px; height: 8px; margin-right: 5px }
+
+.aov-task { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 0; border: 0; border-top: 1px solid var(--bd); background: transparent; font: inherit; color: var(--tx); text-align: left; cursor: pointer }
+.aov-task:first-of-type { border-top: 0 }
+.aov-tx { flex: 1; min-width: 0 } .aov-tx b { display: block; font-size: 13.5px } .aov-tx span { color: var(--mu); font-size: 12px }
+.aov-c { background: #f0a92b; color: #1b1405; font-weight: 800; border-radius: 999px; font-size: 12px; min-width: 24px; text-align: center; padding: 2px 8px }
+.aov-c.z { background: var(--bd); color: var(--mu) }
+.aov-cta { margin-top: 10px; display: block; width: 100%; border: 0; text-align: center; background: #f0a92b; color: #1b1405; font: inherit; font-weight: 800; border-radius: 12px; padding: 11px; cursor: pointer }
+.aov-done { margin-top: 8px; text-align: center; color: var(--mu); font-size: 13px }
+:root[data-theme="light"] .aov-line, :root[data-theme="light"] .aov-dot { stroke: #6b7480 }
+:root[data-theme="light"] .aov-dot { fill: #6b7480; stroke: var(--card) }
+:root[data-theme="light"] .aov-arc.s, :root[data-theme="light"] .aov-leg i.s, :root[data-theme="light"] .aov-gl i.s { stroke: #6b7480; background: #6b7480 }
+
+@media (min-width: 700px) { .aov-low { grid-template-columns: 1fr 1fr } }
+@media (min-width: 1024px) {
+  .aov { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: start }
+  .aov-left, .aov-right { display: flex; flex-direction: column; gap: 18px; min-width: 0 }
+  .aov-left > *, .aov-right > * { order: 0 }
+  .aov-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px }
+  .aov-kpi { padding: 14px 16px } .aov-v { font-size: 25px }
+  .aov-card { padding: 16px 18px }
+  .aov-top h1 { font-size: 26px }
+}
+@media (min-width: 1024px) and (max-width: 1240px) { .aov-kpis { grid-template-columns: 1fr 1fr } }
+/* The admin menu icon rule (.admx svg) must not touch the chart and gauge */
+.admx .aov-chart svg { width: 100%; height: auto; stroke: none; stroke-width: 0 }
+.admx .aov-gauge { width: 100%; height: auto; max-width: 240px; stroke: none; stroke-width: 0 }
+.admx .aov-grid { stroke: var(--bd); stroke-width: 1 }
+.admx .aov-line { stroke-width: 2 }
+.admx .aov-dot { stroke-width: 2 }
+.admx .aov-arc { stroke-width: 20 }
+.aov-low { grid-template-columns: minmax(0, 1fr) }
+@media (min-width: 700px) { .aov-low { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } }
+.aov-card { min-width: 0 }

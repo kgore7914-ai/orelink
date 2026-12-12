@@ -1,0 +1,14 @@
+/* Bolder, Facebook-style icons and labels (approved design "OreLink – Bolder icons and text").
+   Loaded last so it sits on top of the other stylesheets, dark and light. */
+.hb svg, nav button svg, .sb-it svg, .admx svg, .qa svg, .dib svg { stroke-width: 2.4 !important }
+nav button { color: var(--tx) !important; font-weight: 600; font-size: 11.5px }
+nav button.on { color: var(--ac) !important; font-weight: 700 }
+nav .plus { color: var(--ac2) !important }
+.sb-it { font-weight: 600; font-size: 16px }
+.sb-it:not(.on) { color: var(--tx) !important }
+.sb-it svg { width: 22px; height: 22px }
+.sb-it.on { font-weight: 800 }
+.sb-sec { color: var(--tx) !important; font-weight: 800; opacity: .75 }
+.sb-me b { font-size: 15px; font-weight: 800 }
+.hb svg { width: 27px; height: 27px }
+h1, h2, h3, .big, .ch b, .nwt { font-weight: 800 }

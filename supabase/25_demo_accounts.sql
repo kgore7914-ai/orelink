@@ -1,0 +1,1 @@
+-- Renamed: use 90_demo_accounts.sql (25 is used by push notifications). You can delete this file.

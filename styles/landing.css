@@ -1,0 +1,200 @@
+/* =====================================================================
+   OreLink — public landing page (components/screens/Landing.jsx).
+   Uses the prototype's colours, buttons, tiles, cards and welcome art.
+   Phones first; wider screens get side-by-side sections.
+   ===================================================================== */
+body.lpb { background: #070b12 }
+body.lpb main { padding: 0; max-width: none }
+.lp { color: #f2f4f7; background: #070b12; min-height: 100vh; overflow-x: hidden }
+.lp button { cursor: pointer; font-family: inherit; line-height: 1.3 }
+.lp-in { max-width: 1160px; margin: 0 auto; padding: 0 20px }
+
+/* top bar */
+.lp-bar { position: sticky; top: 0; z-index: 40; background: rgba(7, 11, 18, .86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--bd); padding-top: env(safe-area-inset-top, 0px) }
+.lp-bar-in { display: flex; align-items: center; gap: 16px; height: 62px }
+.lp-logo { background: none; border: 0; padding: 0; display: flex }
+.lp-logo img { width: 104px; height: auto; display: block }
+.lp-links { display: none; gap: 4px; margin-left: 18px }
+.lp-links button { background: none; border: 0; color: var(--mu); padding: 8px 12px; border-radius: 10px; font-size: 14.5px }
+.lp-links button:hover { color: var(--tx); background: rgba(240, 169, 43, .08) }
+.lp-act { margin-left: auto; display: flex; align-items: center; gap: 6px }
+.lp-si { background: none; border: 0; color: var(--tx); font-weight: 600; padding: 8px 10px; font-size: 15px }
+
+/* buttons (same as the welcome screen) */
+.lp-cta { border: 0; border-radius: 30px; padding: 15px 26px; font-size: 16.5px; font-weight: 800; color: #1b1405; background: linear-gradient(90deg, #f0a92b, #ffc85a); box-shadow: 0 6px 26px rgba(240, 169, 43, .32) }
+.lp-cta.s { padding: 10px 16px; font-size: 14px; box-shadow: none }
+.lp-cta:hover { filter: brightness(1.06) }
+.lp-ghost { border: 1px solid rgba(255, 255, 255, .22); background: transparent; color: #f2f4f7; border-radius: 30px; padding: 14px 24px; font-size: 16px; font-weight: 700 }
+.lp-ghost:hover { border-color: var(--ac) }
+.lp-btns { display: flex; flex-direction: column; gap: 12px }
+
+/* hero */
+.lp-hero { background: radial-gradient(80% 60% at 70% 40%, rgba(240, 169, 43, .16), transparent 70%), #070b12; padding: 34px 0 26px }
+.lp-hero-in { display: flex; flex-direction: column; gap: 10px }
+.lp-eye { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--ac); margin-bottom: 10px }
+.lp-hero h1 { font-size: 34px; line-height: 1.1; color: #f2f4f7; margin: 0 0 14px; font-weight: 800 }
+.lp-hero p { color: #9aa3b2; font-size: 16.5px; line-height: 1.55; margin: 0 0 24px; max-width: 520px }
+.lp-chips { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 20px; font-size: 13.5px; color: #c3ccd8 }
+.lp-chips span { white-space: nowrap }
+.lp-hero-art { order: -1; flex: none }
+.lp-hero-art svg { width: min(86vw, 330px); max-height: 34vh; height: auto }
+
+/* mineral strip (prototype price tape look, names only) */
+.lp-tape { margin: 0; border-top: 1px solid var(--bd); border-bottom: 1px solid var(--bd) }
+.lp-tki { display: flex; align-items: center; gap: 8px; padding: 0 18px; border-right: 1px solid var(--bd); white-space: nowrap; height: 100%; font-size: 13.5px }
+.lp-tki img { width: 26px; height: 26px; border-radius: 6px; object-fit: cover }
+.lp-tki b { font-weight: 800 }
+.lp-tki em { font-style: normal; color: var(--mu); font-size: 12px }
+
+/* sections */
+.lp-sec { padding: 52px 0 }
+.lp-alt { background: #0a0f15; border-top: 1px solid var(--bd); border-bottom: 1px solid var(--bd) }
+.lp-sec h2 { font-size: 27px; line-height: 1.15; margin: 0 0 10px; color: #f2f4f7 }
+.lp-lead { color: #9aa3b2; font-size: 16px; line-height: 1.55; margin: 0 0 24px; max-width: 600px }
+.lp-narrow { max-width: 760px }
+
+/* markets */
+.lp-mk { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px }
+.lp-mki { display: flex; flex-direction: column }
+.lp-mki img { width: 100%; aspect-ratio: 1.6; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 10px }
+.lp-mki b { font-size: 16.5px }
+.lp-mki span { margin-top: 4px; line-height: 1.4 }
+.lp-mki:hover { border-color: var(--ac) }
+
+/* steps */
+.lp-steps { display: grid; gap: 10px; margin-top: 22px }
+.lp-step { margin: 0; padding: 18px; position: relative }
+.lp-step b { font-size: 17px; display: block; margin-top: 12px }
+.lp-step p { margin: 6px 0 0; font-size: 14px; line-height: 1.5 }
+.lp-num { width: 36px; height: 36px; border-radius: 50%; background: var(--ac); color: var(--ac2); font-weight: 800; display: flex; align-items: center; justify-content: center }
+
+/* trust */
+.lp-split { display: flex; flex-direction: column; gap: 34px }
+.lp-tr { display: flex; flex-direction: column; gap: 16px }
+.lp-tri { display: flex; gap: 14px; align-items: flex-start }
+.lp-tri b { font-size: 16px }
+.lp-tri p { margin: 4px 0 0; font-size: 14px; line-height: 1.5 }
+.lp-tick { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--ok); color: var(--ok); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px }
+
+/* chat + offer picture */
+.lp-phone { width: 100%; max-width: 360px; margin: 0 auto; background: var(--card); border: 1px solid var(--bd); border-radius: 28px; padding: 16px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5), 0 0 0 6px #0d131a }
+.lp-chat-h { display: flex; gap: 10px; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--bd); margin-bottom: 12px }
+.lp-chat-h .av { width: 40px; height: 40px; font-size: 17px }
+.lp-chat-h b { margin-right: 6px }
+.lp-bub { max-width: 82%; padding: 9px 12px; border-radius: 14px; font-size: 14px; margin: 6px 0; line-height: 1.4 }
+.lp-bub.them { background: #18212b; border-bottom-left-radius: 4px }
+.lp-bub.me { background: rgba(240, 169, 43, .16); margin-left: auto; border-bottom-right-radius: 4px }
+.lp-offer { border: 1.5px solid var(--ac); border-radius: 14px; padding: 12px 14px; margin: 12px 0 10px; background: #0b1016 }
+.lp-offer-t { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; color: var(--ac); margin-bottom: 4px }
+.lp-offer .row { font-size: 14px; margin-top: 6px }
+.lp-offer-b { display: flex; gap: 8px; margin-top: 12px }
+.lp-offer-b span { flex: 1; text-align: center; padding: 9px; border-radius: 8px; font-weight: 700; font-size: 14px }
+.lp-acc { background: var(--ac); color: var(--ac2) }
+.lp-dec { border: 1px solid var(--bd); color: var(--mu) }
+.lp-agree { font-size: 12.5px; color: var(--mu); text-align: center; line-height: 1.4 }
+
+/* map + who it is for */
+.lp-map svg { width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto }
+.lp-ping { transform-box: fill-box; transform-origin: center; animation: lpPing 3.6s ease-out infinite }
+@keyframes lpPing { 0% { transform: scale(1); opacity: .9 } 70%, 100% { transform: scale(3.2); opacity: 0 } }
+.lp-who { display: grid; gap: 10px }
+.lp-whoi { display: flex; gap: 12px; align-items: flex-start; margin: 0 }
+.lp-whoi p { margin: 4px 0 0; font-size: 14px; line-height: 1.45 }
+.lp-ic { font-size: 24px; width: 32px; text-align: center; flex: none }
+
+/* FAQ */
+.lp-q { margin: 10px 0; padding: 0 }
+.lp-q summary { padding: 16px 18px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center }
+.lp-q summary::-webkit-details-marker { display: none }
+.lp-q summary::after { content: "+"; color: var(--ac); font-size: 22px; font-weight: 400; line-height: 1 }
+.lp-q[open] summary::after { content: "−" }
+.lp-q p { margin: 0; padding: 0 18px 16px; font-size: 14.5px; line-height: 1.55 }
+
+/* closing band */
+.lp-band { text-align: center; border: 1.5px solid var(--ac); border-radius: 22px; padding: 38px 22px; background: radial-gradient(70% 90% at 50% 0%, rgba(240, 169, 43, .18), transparent 70%), #0b1016 }
+.lp-band p { color: #9aa3b2; margin: 0 0 22px }
+.lp-band .lp-btns { align-items: center }
+
+/* footer */
+.lp-foot { border-top: 1px solid var(--bd); padding: 34px 0 calc(22px + env(safe-area-inset-bottom, 0px)); background: #05080d }
+.lp-foot-in { display: flex; flex-direction: column; gap: 18px }
+.lp-foot-logo { width: 100px; height: auto }
+.lp-foot p { margin: 8px 0 0 }
+.lp-foot-l { display: flex; flex-wrap: wrap; gap: 4px 18px }
+.lp-foot-l button { background: none; border: 0; color: var(--mu); padding: 4px 0; font-size: 14px }
+.lp-foot-l button:hover { color: var(--tx) }
+.lp-copy { display: flex; flex-direction: column; gap: 6px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--bd); font-size: 12px; color: var(--mu) }
+
+/* About, Help and Terms for visitors who are not signed in */
+.lp-pub { max-width: 760px; padding-top: 18px; padding-bottom: 60px; min-height: 60vh }
+
+/* tablets */
+@media (min-width: 640px) {
+  .lp-btns { flex-direction: row }
+  .lp-band .lp-btns { justify-content: center }
+  .lp-mk { grid-template-columns: repeat(3, 1fr); gap: 14px }
+  .lp-steps { grid-template-columns: 1fr 1fr }
+  .lp-who { grid-template-columns: 1fr 1fr }
+  .lp-hero h1 { font-size: 42px }
+}
+
+/* laptops and desktops */
+@media (min-width: 1024px) {
+  .lp-in { padding: 0 36px }
+  .lp-links { display: flex }
+  .lp-bar-in { height: 70px }
+  .lp-logo img { width: 118px }
+  .lp-hero { padding: 64px 0 56px }
+  .lp-hero-in { flex-direction: row; align-items: center; gap: 40px }
+  .lp-hero-t { flex: 1.1 }
+  .lp-hero-art { order: 0; flex: 1 }
+  .lp-hero-art svg { width: 100%; max-width: 480px; max-height: none }
+  .lp-hero h1 { font-size: 54px; letter-spacing: -.5px }
+  .lp-hero p { font-size: 18px }
+  .lp-sec { padding: 84px 0 }
+  .lp-sec h2 { font-size: 36px }
+  .lp-steps { grid-template-columns: repeat(4, 1fr); gap: 14px }
+  .lp-split { flex-direction: row; align-items: center; gap: 64px }
+  .lp-split > * { flex: 1 }
+  .lp-rev > :first-child { flex: .9 }
+  .lp-band { padding: 56px 40px }
+  .lp-foot-in { flex-direction: row; justify-content: space-between; align-items: flex-start }
+  .lp-copy { flex-direction: row; justify-content: space-between; gap: 20px }
+}
+
+@media (prefers-reduced-motion: reduce) { .lp-ping { animation: none; opacity: 0 } }
+
+/* ---- welcome slides (components/WelcomeSlides.jsx) ---- */
+.wls { flex: 1; width: 100%; display: flex; flex-direction: column; min-height: 0 }
+.wls-art { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center }
+.wls-svg { width: min(100%, 420px); aspect-ratio: 340 / 300; max-height: 48vh }
+.wls-svg svg { width: 100%; height: 100%; display: block; overflow: visible }
+.wls-tx { animation: wlsIn .45s ease-out both }
+.wls-tx h1 { margin: 6px 0 8px; font-size: 27px; line-height: 1.12; color: #f2f4f7 }
+.wls-tx p { margin: 0 auto; color: #9aa3b2; font-size: 15px; line-height: 1.5; max-width: 330px }
+@keyframes wlsIn { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+.wls-bars { display: flex; gap: 6px; margin: 16px 0 4px }
+.wls-bars button { flex: 1; height: 16px; padding: 6px 0; background: none; border: 0; cursor: pointer }
+.wls-bars i { display: block; height: 3px; border-radius: 2px; background: #2a3541; position: relative; overflow: hidden }
+.wls-bars i.done { background: #f0a92b }
+.wls-bars i.on::after { content: ''; position: absolute; inset: 0; background: #f0a92b; transform-origin: 0 50%; animation: wlsBar linear forwards }
+.wls-bars i.on::after { animation-duration: inherit }
+@keyframes wlsBar { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+.wl-jh { display: none }
+.wl-jp { display: none }
+.wl-join { width: 100%; margin-top: 18px }
+@media (prefers-reduced-motion: reduce) { .wls-tx { animation: none } }
+
+/* laptops: slides on the left, the join panel on the right */
+@media (min-width: 1024px) {
+  body.wel .wl { flex-direction: row; flex-wrap: wrap; align-items: stretch; text-align: left; padding: 0 }
+  body.wel .wl-wm { position: absolute; left: 110px; top: 40px; width: 130px }
+  .wls { flex: 1; padding: 90px 80px 60px 110px; box-sizing: border-box; justify-content: center }
+  .wls-svg { width: min(100%, 600px); max-height: 60vh }
+  .wls-tx h1 { font-size: 40px }
+  .wls-tx p { margin: 0; font-size: 18px; max-width: 560px }
+  .wls-bars { max-width: 560px }
+  .wl-join { width: 520px; flex: none; margin: 0; padding: 0 80px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; border-left: 1px solid #1b242e; background: rgba(16,22,29,.6) }
+  .wl-jh { display: block; margin: 0 0 8px; font-size: 30px; color: #f2f4f7 }
+  .wl-jp { display: block; margin: 0 0 28px; color: #9aa3b2; font-size: 15.5px; line-height: 1.5 }
+}

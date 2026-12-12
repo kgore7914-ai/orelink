@@ -1,5 +1,6 @@
-import { ComingSoon } from '../../components/screens/Info.jsx'
+import { Suspense } from 'react'
+import Redirect from '../../components/Redirect.jsx'
 
 export default function Page() {
-  return <ComingSoon title="Services and suppliers" />
+  return <Suspense fallback={null}><Redirect to="/market?mkt=svc" /></Suspense>
 }

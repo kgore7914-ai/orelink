@@ -1,0 +1,145 @@
+/* =====================================================================
+   OreLink — home screen Map view (components/home/HomeMap.jsx).
+   From the design "OreLink – Map", board 5. Phone first; laptops
+   (1024px and wider) below.
+   ===================================================================== */
+
+/* ---- Home / Map switch ---- */
+.hv-row { display: flex; margin: 4px 0 12px }
+.hv-sw { display: inline-flex; gap: 3px; background: var(--card); border: 1px solid var(--bd); border-radius: 14px; padding: 4px; box-shadow: 0 6px 18px rgba(0, 0, 0, .35) }
+.hv-sw button { display: flex; align-items: center; gap: 7px; border: 0; border-radius: 10px; background: transparent; color: var(--mu); font: inherit; font-size: 14px; font-weight: 700; padding: 0 16px; min-height: 40px; cursor: pointer }
+.hv-sw button svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.hv-sw button.on { background: var(--ac); color: var(--ac2) }
+
+/* ---- the map fills the space between header and bottom bar ---- */
+body.mapmode { overflow: hidden }
+.hmap { position: fixed; right: 0; z-index: 15; background: #0e1520; overflow: hidden }
+/* Mapbox's own CSS sets .mapboxgl-map to position: relative, which would
+   squash the map to zero height; this stronger rule keeps it filling the box. */
+.hmap .hmap-map, .hmap .hmap-map.mapboxgl-map { position: absolute; inset: 0; width: 100%; height: 100% }
+.hmap .mapboxgl-ctrl-top-right { top: 36px; right: -2px }
+.hmap .mapboxgl-ctrl-group { background: var(--card); border: 1px solid var(--bd) }
+.hmap .mapboxgl-ctrl-group button { width: 34px; height: 34px }
+.hmap .mapboxgl-ctrl-group button .mapboxgl-ctrl-icon { filter: invert(1) }
+
+/* One slim bar inside the map: Home/Map icons, a divider, then the four tabs
+   (design "OreLink – Map", board 12) */
+.hmap-top { position: absolute; left: 8px; right: 8px; top: 8px; z-index: 4; display: flex; align-items: center; background: var(--card); border: 1px solid var(--bd); border-radius: 10px; padding: 3px; box-shadow: 0 4px 12px rgba(0, 0, 0, .4) }
+.hmap-sw-d { display: flex; align-items: center; flex: none }
+.hmap-sw-d::after { content: ''; width: 1px; height: 16px; background: var(--bd); margin: 0 4px }
+.hmap-sw-d .hv-sw { background: transparent; border: 0; box-shadow: none; padding: 0; gap: 1px; border-radius: 0 }
+.hmap-sw-d .hv-sw button { width: 30px; min-height: 28px; padding: 0; justify-content: center; border-radius: 7px; font-size: 0; gap: 0 }
+.hmap-sw-d .hv-sw button svg { width: 15px; height: 15px }
+.hmap-tabs { flex: 1; min-width: 0; display: flex; gap: 1px }
+.hmap-tabs button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: 7px; background: transparent; color: var(--mu); font: inherit; font-size: 11px; font-weight: 700; min-height: 28px; cursor: pointer; padding: 0 4px; white-space: nowrap }
+.hmap-tabs button em { display: none }
+.hmap-tabs button.on { background: var(--ac); color: var(--ac2) }
+.hmap-dot { width: 9px; height: 9px; display: block; flex: none }
+.hmap-dot.all { background: var(--tx); border-radius: 2px }
+.hmap-dot.min { background: #f0a92b }
+.hmap-dot.eq { background: #7fd3a8; border-radius: 2px }
+.hmap-dot.svc { background: #b9a3ff; border-radius: 50% }
+.hmap-tabs button.on .hmap-dot { background: var(--ac2) }
+
+.hmap-subs { position: absolute; left: 0; right: 50px; top: 46px; z-index: 4; display: flex; gap: 5px; overflow-x: auto; padding: 0 8px 4px; scrollbar-width: none }
+.hmap-subs::-webkit-scrollbar { display: none }
+.hmap-subs button { flex: none; border: 1px solid var(--bd); background: var(--card); color: var(--mu); border-radius: 13px; font: inherit; font-size: 11px; font-weight: 600; padding: 0 9px; min-height: 24px; cursor: pointer; box-shadow: 0 3px 8px rgba(0, 0, 0, .35) }
+.hmap-subs button.on { border-color: var(--ac); color: var(--ac); background: var(--bg) }
+
+.hmap-note { display: none }
+.hmap-note.warn { display: block; position: absolute; left: 8px; right: 50px; top: 80px; z-index: 4; font-size: 11.5px; line-height: 1.4; color: var(--tx); background: var(--card); border: 1px solid var(--ac); padding: 6px 9px; border-radius: 9px }
+.hmap-load { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); z-index: 3; background: var(--card); border: 1px solid var(--bd); border-radius: 12px; padding: 10px 14px; color: var(--mu); font-size: 14px }
+
+/* ---- pins ---- */
+.mp { display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0; cursor: pointer; font: inherit }
+/* the drawn map places pins itself; Mapbox anchors its markers at the bottom */
+.hmap-fbi .mp { transform: translate(-50%, -100%) }
+.mp-b { display: flex; align-items: center; gap: 5px; height: 30px; padding: 0 9px 0 3px; border-radius: 16px; background: #0b1118; color: #f2f4f7; border: 1.5px solid #2a3541; box-shadow: 0 4px 14px rgba(0, 0, 0, .45); font: 700 12px system-ui, sans-serif; white-space: nowrap }
+.mp-tail { width: 9px; height: 9px; background: #0b1118; border-right: 1.5px solid #2a3541; border-bottom: 1.5px solid #2a3541; transform: rotate(45deg); margin-top: -5.5px }
+.mp.on .mp-b, .mp.on .mp-tail { background: #f2f4f7; border-color: #f2f4f7 }
+.mp.on .mp-b { color: #0b1118 }
+.mp:focus-visible .mp-b { outline: 2px solid var(--ac); outline-offset: 2px }
+.mp-ic { width: 24px; height: 24px; flex: none; display: flex; align-items: center; justify-content: center }
+.mp-ic svg { display: block }
+.mp-min { background: #f0a92b; clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%) }
+.mp-hx { width: 19.5px; height: 19.5px; background: #0b1118; clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%); display: flex; align-items: center; justify-content: center }
+.mp-hx svg { width: 16px; height: 16px }
+.mp-eq { background: #7fd3a8; border-radius: 6px }
+.mp-svc { background: #b9a3ff; border-radius: 50% }
+.mp-li { width: 14px; height: 14px; fill: none; stroke: #090d12; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round }
+.mp-ic.lg { width: 46px; height: 46px }
+.mp-ic.lg .mp-hx { width: 38.5px; height: 38.5px }
+.mp-ic.lg .mp-hx svg { width: 31px; height: 31px }
+.mp-ic.lg .mp-li { width: 25px; height: 25px; stroke-width: 2 }
+/* phones, Everything tab: icons only, so the map stays readable */
+.hmap.all .mp:not(.on) .mp-t { display: none }
+.hmap.all .mp:not(.on) .mp-b { padding: 0 3px }
+
+/* ---- bottom: the selected card (the Home/Map switch now sits in the top bar) ---- */
+.hmap-bot { position: absolute; left: 0; right: 0; bottom: 10px; z-index: 5; display: flex; flex-direction: column; align-items: center; pointer-events: none }
+.hmap-bot > * { pointer-events: auto }
+.hmap-sw-m { display: none }
+.hmap-card { display: flex; align-items: center; gap: 5px; width: calc(100% - 12px); max-width: 520px }
+.hmap-nx { flex: none; width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1px solid var(--bd); background: var(--card); color: var(--tx); font-size: 13px; cursor: pointer }
+.hmc { flex: 1; min-width: 0; background: #05080c; border: 1px solid #2a3541; border-radius: 13px; padding: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .55); color: #f2f4f7 }
+.hmc-top { display: flex; gap: 9px; align-items: center; min-width: 0 }
+.hmc-ph { width: 48px; height: 48px; border-radius: 10px; flex: none; display: flex; align-items: center; justify-content: center }
+.hmc-ph .mp-ic.lg { width: 28px; height: 28px }
+.hmc-ph .mp-ic.lg .mp-hx { width: 23px; height: 23px }
+.hmc-ph .mp-ic.lg .mp-hx svg { width: 18px; height: 18px }
+.hmc-ph .mp-ic.lg .mp-li { width: 16px; height: 16px; stroke-width: 2.2 }
+.hmc-tx { min-width: 0; flex: 1; display: flex; flex-direction: column; line-height: 1.32 }
+.hmc-tx b, .hmc-l1, .hmc-l2, .hmc-pl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.hmc-tags { display: flex; gap: 5px; align-items: center }
+.hmc-bd, .hmc-ex { display: inline-block; font-size: 8.5px; font-weight: 800; letter-spacing: .06em; padding: 1px 5px; border-radius: 4px; color: #090d12 }
+.hmc-ex { background: #2a3541; color: #c3ccd8 }
+.hmc-tx b { font-size: 13px; margin-top: 2px }
+.hmc-l1 { font-size: 11.5px; color: #e6e9ee }
+.hmc-l2 { font-size: 11px; color: #c3ccd8 }
+.hmc-l2 em { font-style: normal }
+.hmc-l2 em.up { color: #2fd37a }
+.hmc-l2 em.dn { color: #ff6b6b }
+.hmc-pl { font-size: 10.5px; color: #8b95a1 }
+.hmc-b { display: flex; gap: 6px; margin-top: 7px }
+.hmc-b button { flex: 1; min-height: 28px; border-radius: 8px; font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; padding: 0 6px }
+.hmc-b1 { border: 1px solid #2a3541; background: transparent; color: #f2f4f7 }
+.hmc-b2 { border: 0; background: #f0a92b; color: #1b1405; font-weight: 800 !important }
+.hmc-exn { margin-top: 6px; font-size: 10.5px; color: #8b95a1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+
+/* ---- the drawn map, used when Mapbox cannot load ---- */
+.hmap-fb { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 80px 4px 170px }
+.hmap-fbi { position: relative; width: min(100%, calc((100dvh - 104px - 64px - 260px) * 830 / 730)); aspect-ratio: 830 / 730 }
+.hmap-fbi > svg { position: absolute; inset: 0; width: 100%; height: 100% }
+
+/* ---- laptops ---- */
+@media (min-width: 1024px) {
+  .hv-row { margin: 0 0 16px }
+  .hmap .mapboxgl-ctrl-top-right { top: 8px; right: 8px }
+  .hmap-top { left: 14px; top: 14px; right: auto }
+  .hmap-tabs { flex: none }
+  .hmap-tabs button { flex: none; gap: 5px; font-size: 11.5px; padding: 0 8px; min-height: 26px }
+  .hmap-sw-d .hv-sw button { min-height: 26px }
+  .hmap-subs { left: 14px; right: 80px; top: 50px; flex-wrap: wrap; overflow: visible; padding: 0 }
+  .hmap-note { display: block; position: absolute; left: 14px; bottom: 14px; z-index: 4; max-width: 300px; font-size: 12px; color: var(--mu); background: var(--card); border: 1px solid var(--bd); padding: 6px 10px; border-radius: 9px }
+  .hmap.all .mp:not(.on) .mp-t { display: inline }
+  .hmap.all .mp:not(.on) .mp-b { padding: 0 9px 0 3px }
+  .mp-b { height: 32px; font-size: 12.5px }
+  .mp-ic { width: 26px; height: 26px }
+  .mp-hx { width: 21px; height: 21px }
+  .mp-hx svg { width: 17px; height: 17px }
+  /* Card: picture, details, and the two buttons stacked on the right */
+  .hmap-bot { bottom: 14px }
+  .hmap-card { width: auto; max-width: none; gap: 6px }
+  .hmc { flex: none; width: 380px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
+  .hmc-top { flex: 1; gap: 10px }
+  .hmc-ph { width: 52px; height: 52px }
+  .hmc-ph .mp-ic.lg { width: 30px; height: 30px }
+  .hmc-ph .mp-ic.lg .mp-hx { width: 25px; height: 25px }
+  .hmc-ph .mp-ic.lg .mp-hx svg { width: 19px; height: 19px }
+  .hmc-b { flex-direction: column; gap: 5px; width: 92px; flex: none; margin-top: 0 }
+  .hmc-b button { min-height: 28px }
+  .hmc-exn { flex-basis: 100%; margin-top: -4px }
+  .hmap-fb { padding: 70px 40px 110px }
+  .hmap-fbi { width: min(100%, calc((100vh - 76px - 180px) * 830 / 730)) }
+}
+@media (min-width: 1024px) { .hmap-note.warn { top: auto; right: auto; max-width: 360px; color: var(--tx); border-color: var(--ac) } }
